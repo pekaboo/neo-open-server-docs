@@ -5,7 +5,7 @@ This repository contains the public documentation site for [Neo Open Server](htt
 Production documentation is expected at:
 
 ```text
-https://pekaboo.github.io/neo-open-server-docs
+https://pages.wangyitu.tech/neo-open-server-docs
 ```
 
 ## Stack
@@ -98,7 +98,7 @@ npm run check
 npm run build
 ```
 
-GitHub Actions runs `npm ci`, a critical dependency audit, and `npm run build` on `main`, pull requests, and manual dispatch. The `ci.yml` workflow is a quality gate; `pages.yml` owns documentation deployment through the GitHub Pages OpenID Connect identity.
+GitHub Actions runs `npm ci`, a critical dependency audit, and `npm run build` on `main`, pull requests, and manual dispatch. The `ci.yml` workflow is a quality gate; `pages.yml` builds the site and publishes `docs/.vitepress/dist` to the `gh-pages` branch with the automatically provisioned `GITHUB_TOKEN`.
 
 ## GitHub Pages deployment
 
@@ -110,7 +110,7 @@ GitHub Actions deploys `main` with `.github/workflows/pages.yml`.
 - Site path: `/neo-open-server-docs/`
 - Node version: `.nvmrc` / Node 22
 
-No Cloudflare or GitHub deployment token is stored in repository secrets. GitHub Pages uses the workflow’s OpenID Connect identity.
+No Cloudflare or GitHub deployment token is stored in repository secrets. The publish step uses the automatically provisioned `GITHUB_TOKEN`, scoped to this repository.
 
 After deployment, verify:
 

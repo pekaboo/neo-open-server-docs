@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pekaboo.github.io/neo-open-server-docs/sitemap.xml
+Sitemap: https://pages.wangyitu.tech/neo-open-server-docs/sitemap.xml

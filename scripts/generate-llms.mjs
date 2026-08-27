@@ -5,7 +5,7 @@ import process from 'node:process';
 const root = process.cwd();
 const docsDir = path.join(root, 'docs');
 const publicDir = path.join(docsDir, 'public');
-const siteOrigin = 'https://pekaboo.github.io/neo-open-server-docs';
+const siteOrigin = 'https://pages.wangyitu.tech/neo-open-server-docs';
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });

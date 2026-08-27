@@ -8,7 +8,7 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   sitemap: {
-    hostname: 'https://pekaboo.github.io'
+    hostname: 'https://pages.wangyitu.tech'
   },
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/neo-open-server-docs/favicon.svg' }],
@@ -20,10 +20,10 @@ export default defineConfig({
       property: 'og:description',
       content: 'Task-oriented guides and reference documentation for Quick APIs, Functions, storage, OAuth, and operations.'
     }],
-    ['meta', { property: 'og:image', content: 'https://pekaboo.github.io/neo-open-server-docs/og.png' }],
-    ['meta', { property: 'og:url', content: 'https://pekaboo.github.io/neo-open-server-docs/' }],
+    ['meta', { property: 'og:image', content: 'https://pages.wangyitu.tech/neo-open-server-docs/og.png' }],
+    ['meta', { property: 'og:url', content: 'https://pages.wangyitu.tech/neo-open-server-docs/' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: 'https://pekaboo.github.io/neo-open-server-docs/og.png' }]
+    ['meta', { name: 'twitter:image', content: 'https://pages.wangyitu.tech/neo-open-server-docs/og.png' }]
   ],
   themeConfig: {
     nav: [
