@@ -1,4 +1,4 @@
-import { readFile, readdir, stat } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
@@ -10,6 +10,7 @@ const warnings = [];
 
 const requiredPages = [
   'index.md',
+  '404.md',
   'getting-started/introduction.md',
   'getting-started/local-development.md',
   'getting-started/first-api.md',
@@ -18,13 +19,35 @@ const requiredPages = [
   'concepts/authentication.md',
   'concepts/authorization.md',
   'build/quick-apis/create.md',
+  'build/quick-apis/records.md',
+  'build/quick-apis/openapi.md',
   'build/functions/create-and-publish.md',
+  'build/functions/bindings.md',
+  'build/functions/diagnostics.md',
   'integrate/api-apps.md',
   'integrate/call-quick-api.md',
+  'integrate/call-function.md',
+  'integrate/oauth.md',
+  'integrate/codevault.md',
   'storage/overview.md',
+  'storage/providers/s3-compatible.md',
+  'storage/providers/cloudinary.md',
+  'storage/providers/github.md',
   'usage/overview.md',
+  'usage/alerts.md',
   'operations/deployment.md',
-  'api/errors.md'
+  'operations/configuration.md',
+  'operations/migrations.md',
+  'operations/rollback.md',
+  'operations/security.md',
+  'api/errors.md',
+  'api/authentication.md',
+  'api/quick-api.md',
+  'api/function.md',
+  'api/storage.md',
+  'api/oauth.md',
+  'api/codevault.md',
+  'about/changelog.md'
 ];
 
 async function walk(dir) {

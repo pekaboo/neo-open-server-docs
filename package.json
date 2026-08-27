@@ -6,9 +6,10 @@
   "description": "Public documentation site for Neo Open Server.",
   "scripts": {
     "dev": "vitepress dev docs",
-    "build": "vitepress build docs",
+    "build": "npm run check && node scripts/generate-llms.mjs && vitepress build docs && node scripts/postbuild.mjs",
     "preview": "vitepress preview docs",
-    "check": "node scripts/check-docs.mjs"
+    "check": "node scripts/check-docs.mjs",
+    "generate:llms": "node scripts/generate-llms.mjs"
   },
   "devDependencies": {
     "vitepress": "^1.6.4"

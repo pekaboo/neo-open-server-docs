@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://docs.neo-open-server.wangyitu.tech/sitemap.xml

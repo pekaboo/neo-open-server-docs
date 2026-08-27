@@ -6,3 +6,5 @@ docs/.vitepress/dist/
 .env
 .env.*
 !.env.example
+docs/public/llms.txt
+docs/public/llms-full.txt
