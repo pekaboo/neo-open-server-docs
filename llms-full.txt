@@ -1,0 +1,4377 @@
+# Neo Open Server Documentation (full text)
+
+> Source: https://pages.wangyitu.tech/neo-open-server-docs. Generated from the documentation repository Markdown sources.
+
+## Neo Open Server Documentation
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/
+
+Learn how to model data, publish Functions, secure API Apps, and operate Neo Open Server on Cloudflare Workers.
+
+---
+title: Neo Open Server Documentation
+description: Learn how to model data, publish Functions, secure API Apps, and operate Neo Open Server on Cloudflare Workers.
+---
+# Neo Open Server Documentation
+
+Neo Open Server is an edge-native platform for building, securing, and operating small production APIs. Define a Quick API, publish a request Function, issue a narrowly scoped API App credential, call the endpoint, and inspect usage evidence without assembling every platform service yourself.
+
+## Start here
+
+If you are new, follow the shortest safe path:
+
+1. Read [Introduction](/getting-started/introduction) to understand the product boundaries.
+2. Run the application locally with [Local Development](/getting-started/local-development).
+3. Create and call your first endpoint with [First API](/getting-started/first-api).
+
+The console also includes a **Create demo workspace** action. It creates a sample Quick API, a read-only Function binding, and an execute-only API App so you can make a real request before modeling your own schema.
+
+## What you can build
+
+<div class="home-grid">
+  <div class="home-card">
+    <strong>Quick APIs</strong>
+    <p>Model fields, manage records, import and export data, and expose a versioned REST endpoint with OpenAPI output.</p>
+  </div>
+  <div class="home-card">
+    <strong>Request Functions</strong>
+    <p>Publish sandboxed JavaScript Functions with explicit database bindings, version activation, diagnostics, and call budgets.</p>
+  </div>
+  <div class="home-card">
+    <strong>Scoped API Apps</strong>
+    <p>Give each integration its own rotatable credential and per-resource read, write, storage, or execute permission.</p>
+  </div>
+  <div class="home-card">
+    <strong>Bring-your-own storage</strong>
+    <p>Connect S3-compatible storage, Cloudinary, or a GitHub repository and expose controlled upload and read APIs.</p>
+  </div>
+  <div class="home-card">
+    <strong>Usage evidence</strong>
+    <p>Track requests, errors, Function budgets, storage, quotas, alerts, and recent calls with request IDs.</p>
+  </div>
+  <div class="home-card">
+    <strong>Edge deployment</strong>
+    <p>Run the console, public APIs, and background maintenance as one Cloudflare Worker backed by D1.</p>
+  </div>
+</div>
+
+## Core mental model
+
+A Neo Open Server deployment contains workspaces. Each workspace owns API products and subscription entitlements:
+
+```text
+Workspace
+├── Quick API        schema + records + public REST endpoint
+├── Function         versioned request handler + database bindings
+├── Storage config   provider credentials + file metadata + share links
+├── API App          caller identity + secrets + resource grants
+└── Usage            counters, raw events, daily rollups, adjustments
+```
+
+The distinctions that matter most are:
+
+- An [API App](/integrate/api-apps) is the credential used by an external machine client.
+- A Quick API stores structured records.
+- A Function transforms or validates a request and may read or write a bound Quick API.
+- Usage belongs to the workspace, not to one API App, so callers cannot multiply their plan quota by creating multiple apps.
+
+## Where to go next
+
+- [Architecture](/concepts/architecture) — how the Worker, SPA, D1, and storage providers fit together.
+- [Authentication](/concepts/authentication) — choose between console sessions, API Apps, OAuth tokens, and API Tokens.
+- [Create a Quick API](/build/quick-apis/create) — define fields and public access deliberately.
+- [Deployment](/operations/deployment) — understand quality gates, D1 migrations, and rollback boundaries.
+
+---
+
+## Changelog
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/about/changelog
+
+Follow documented Neo Open Server product releases, documentation launches, and behavior changes that affect users.
+
+---
+title: Changelog
+description: Follow documented Neo Open Server product releases, documentation launches, and behavior changes that affect users.
+---
+# Changelog
+
+This page summarizes user-visible changes that are already represented in public documentation. It is not a substitute for commit history or an incident record. When application behavior changes, documentation and changelog updates should be reviewed before or with the release.
+
+## Documentation site — 2026-08-27
+
+The public documentation repository launched as an independent VitePress site. It now covers:
+
+- Getting Started and core product concepts;
+- Quick API records, OpenAPI output, Functions, bindings, and diagnostics;
+- API Apps, OAuth, Function calls, and CodeVault sync;
+- S3-compatible, Cloudinary, and GitHub storage providers;
+- usage accounting and quota alerts;
+- deployment, configuration, migrations, rollback, and security operations;
+- stable public API reference pages and error guidance.
+
+The documentation repository is deployed independently from the Worker so a documentation recovery does not alter API traffic or D1.
+
+## v0.6.0 — 2026-08-24
+
+Added team workspaces and member governance:
+
+- team creation, workspace listing, and workspace switching;
+- `owner`, `admin`, `member`, and `viewer` roles;
+- invitation, role update, removal, and revocation workflows;
+- real-time role validation so stale tokens lose unauthorized access;
+- workspace-scoped Quick API, API App, usage, and quota resources.
+
+Object Storage and API Tokens remain personal-account scoped in this phase.
+
+## v0.5.0 — 2026-08-24
+
+Expanded account onboarding, storage operations, OAuth lifecycle, and usage analysis:
+
+- public landing page and guided activation checklist;
+- email verification and password recovery flows;
+- public plan catalog;
+- storage file statistics, filters, upload, details, events, expiry, review, restore, and deletion;
+- signed storage share links with expiry and download limits;
+- OAuth `userinfo`, revoke, and introspect endpoints;
+- usage analytics and alerting foundations.
+
+## v0.4.0 — 2026-08-23
+
+Hardened the platform workflow:
+
+- self-contained end-to-end test suite;
+- audit records for Quick API and API App management;
+- structured request logs and request IDs;
+- Quick API starter templates, field defaults, and select choices;
+- record search, filtering, sorting, batch delete, import, and export;
+- request console and OpenAPI 3.1 export.
+
+## v0.3.0 — 2026-08-23
+
+Introduced Quick APIs and usage foundations:
+
+- accounts with public vanity routes;
+- Quick API schema management and public REST endpoints;
+- API Apps with explicit grants and rotatable credentials;
+- subscription quotas, metering, rollups, and adjustments;
+- usage dashboard and hourly maintenance.
+
+## v0.2.0 — 2026-08-23
+
+Moved object storage to a user-owned resource model and restricted the scaffold Items API to administrators.
+
+## v0.1.0 — 2026-08-23
+
+Initial tagged release with the platform foundation, rich field resources, multi-provider storage, OAuth Authorization Code Flow, API Tokens, and CodeVault full-set synchronization.
+
+## Release policy
+
+- Public behavior changes require a documentation update.
+- Breaking API changes must include migration guidance.
+- Security-sensitive details are published only after remediation is available.
+- Dates use the release timezone recorded by the application repository.
+
+---
+
+## API Authentication
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/api/authentication
+
+Choose API App, OAuth, CodeVault token, or console credentials and send Neo public endpoints the correct Authorization header.
+
+---
+title: API Authentication
+description: Choose API App, OAuth, CodeVault token, or console credentials and send Neo public endpoints the correct Authorization header.
+---
+# API Authentication
+
+Neo Open Server deliberately uses different credentials for different trust boundaries. Console sessions are for the browser, API Apps are for workspace integrations, OAuth tokens expose only profile identity, and CodeVault tokens synchronize snippets.
+
+## Base URL
+
+```text
+https://neo-open-server.wangyitu.tech
+```
+
+All examples use this base URL. Local development uses the origin printed by Wrangler, commonly `http://127.0.0.1:8787`.
+
+## Credential selection
+
+| Credential | Header | Use for | Scope |
+|---|---|---|---|
+| API App | `Authorization: Bearer <app_id>:<secret>` | Quick APIs, Functions, Storage APIs | Explicit workspace resource grants |
+| OAuth access token | `Authorization: Bearer <oauth_token>` | `/api/oauth/userinfo` | `profile` only |
+| CodeVault API token | `Authorization: Bearer <vault_token>` | CodeVault sync endpoints | Personal snippets |
+| Console JWT | Browser-managed cookie/header context | Console APIs | Current user and workspace |
+
+Do not reuse one credential across boundaries. A valid OAuth profile token or CodeVault token is not an API App and cannot call Quick APIs, Functions, or Storage.
+
+## API Apps
+
+Create one API App for each external integration. During creation or secret rotation, Neo returns a credential exactly once:
+
+```text
+Authorization: Bearer <app_id>:<secret>
+```
+
+The secret is stored only as a hash. If it is lost, rotate it and update the caller; Neo cannot recover the plaintext.
+
+Authorization is checked before quota consumption. A valid app still needs a resource grant:
+
+- Quick API: `read`, `write`, or `read_write`;
+- Storage config: `read`, `write`, or `read_write`;
+- Function: `execute`.
+
+Use the narrowest permission. Read-only clients should never hold write permission merely because the same app also performs a less frequent admin task.
+
+### API App rate limiting
+
+Authentication attempts and traffic per app are rate-limited. Each app has a per-minute burst limit. A `429` from authentication means too many invalid or repetitive credential checks; a `429` after authentication means app burst, anonymous, workspace quota, or Function allowance was reached. Inspect the error context and `Retry-After`.
+
+## OAuth access tokens
+
+OAuth uses Authorization Code Flow with mandatory `state` and S256 PKCE. Token exchange returns:
+
+```json
+{
+  "access_token": "<oauth_token>",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "scope": "profile"
+}
+```
+
+Use the access token only with [OAuth API](/api/oauth) endpoints supported by that scope. Access tokens expire after one hour and can be revoked or introspected by the client that owns them.
+
+For the complete authorization and token-exchange flow, see [OAuth Apps](/integrate/oauth).
+
+## CodeVault API tokens
+
+CodeVault tokens begin with `vault_`:
+
+```text
+Authorization: Bearer vault_<random-part>
+```
+
+Create one token per device. A `read` token can fetch the full snippet set; only `read_write` can submit a full sync. Revoke a token instead of sharing it with another device.
+
+For protocol details, see [CodeVault API](/api/codevault).
+
+## Client guidance
+
+- Store secrets in a platform secret manager, not source control.
+- Send credentials only over HTTPS to the intended environment.
+- Substitute credentials through environment variables.
+- Never log the full `Authorization` header.
+- Rotate exposed credentials immediately.
+- Revoke retired integrations and devices.
+- Use separate API Apps for production, staging, batch, and interactive traffic.
+
+A `401` means the credential was missing, malformed, invalid, expired, revoked, or inactive. A `403` means authentication succeeded but the credential lacks the required grant. For response envelopes and retry guidance, see [Errors](/api/errors).
+
+---
+
+## CodeVault API Reference
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/api/codevault
+
+Use personal vault tokens to fetch all CodeVault snippets and submit a full-set bulk synchronization safely.
+
+---
+title: CodeVault API Reference
+description: Use personal vault tokens to fetch all CodeVault snippets and submit a full-set bulk synchronization safely.
+---
+# CodeVault API Reference
+
+The CodeVault API implements a full-set synchronization protocol for the CodeVault desktop client. It is intentionally narrow: it exposes snippets and token management, not general workspace resources.
+
+## Authentication
+
+```http
+Authorization: Bearer <vault_token>
+```
+
+Tokens begin with `vault_`. Create one token per device:
+
+- `read` can call the fetch endpoint;
+- `read_write` can fetch and bulk-sync.
+
+A read-only token that tries to submit a sync receives `403`.
+
+## Fetch all snippets
+
+```http
+GET /api/v1/vault/snippets
+```
+
+Example:
+
+```bash
+curl 'https://neo-open-server.wangyitu.tech/api/v1/vault/snippets' \
+  --header 'Authorization: Bearer <vault_token>'
+```
+
+The response returns every active snippet for the personal account, ordered by most recently updated:
+
+```json
+{
+  "success": true,
+  "data": {
+    "snippets": [
+      {
+        "id": "snippet-id",
+        "title": "Request helper",
+        "type": "snippet",
+        "language": "javascript",
+        "content": "export function hello() { return \"world\"; }",
+        "notes": "",
+        "tags": "[\"api\"]",
+        "createdAt": "2026-08-27T00:00:00Z",
+        "updatedAt": "2026-08-27T00:00:00Z",
+        "deletedAt": null
+      }
+    ]
+  }
+}
+```
+
+`tags` is a JSON-encoded array of strings. Treat timestamps as synchronization metadata, not display formatting.
+
+## Submit a full sync
+
+```http
+POST /api/v1/vault/snippets/bulk
+```
+
+Send the client’s complete snippet set:
+
+```json
+{
+  "snippets": [
+    {
+      "id": "snippet-id",
+      "title": "Request helper",
+      "type": "snippet",
+      "language": "javascript",
+      "content": "export function hello() { return \"world\"; }",
+      "notes": "",
+      "tags": "[\"api\"]",
+      "createdAt": "2026-08-27T00:00:00Z",
+      "updatedAt": "2026-08-27T01:00:00Z",
+      "deletedAt": null
+    }
+  ]
+}
+```
+
+The server:
+
+1. upserts every submitted snippet by ID;
+2. applies only updates whose `updatedAt` is at least as recent as the stored value;
+3. soft-deletes stored IDs omitted from a non-empty full set;
+4. preserves submitted non-null `deletedAt` tombstones;
+5. returns the number of upserts and deletions.
+
+This is not a partial update endpoint. Sending one snippet when the client actually has ten locally can soft-delete the other nine server-side.
+
+## Conflict resolution
+
+Conflicts use last-write-wins based on the larger `updatedAt`. Before overwriting an older local change, reconcile divergent offline edits. The protocol does not perform three-way merge.
+
+## Deletion rules
+
+| Client condition | Result |
+|---|---|
+| ID omitted from non-empty full set | Stored snippet soft-deleted |
+| Submitted record has `deletedAt: null` | Active snippet upserted |
+| Submitted record has non-null `deletedAt` | Tombstone preserved |
+| Empty array | No omission-based deletion is performed |
+
+Never send an empty array as a “no local records” probe unless the intended result is to preserve server state without omission-based deletion.
+
+## Token management
+
+Console token management endpoints are authenticated by the browser session:
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/api/v1/vault/tokens` | List token metadata |
+| `POST` | `/api/v1/vault/tokens` | Create a token |
+| `DELETE` | `/api/v1/vault/tokens/{id}` | Revoke a token |
+
+Token plaintext is returned only once. List responses contain ID, name, permission, last-used time, creation time, and revocation state — never the token itself.
+
+## Client checklist
+
+- [ ] Persist the token in OS secure storage.
+- [ ] Use one token per device.
+- [ ] Fetch before the first sync.
+- [ ] Back up local snippets before a reconciliation.
+- [ ] Send the full set, never a casual partial update.
+- [ ] Preserve stable IDs and timestamps.
+- [ ] Encode tags as a JSON string.
+- [ ] Stop and inspect if upsert/delete counts are unexpected.
+- [ ] Revoke tokens for retired devices.
+
+For setup guidance, see [CodeVault Sync](/integrate/codevault).
+
+---
+
+## Errors
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/api/errors
+
+Interpret Neo Open Server HTTP status codes, stable error envelopes, Function failures, quota throttles, and safe support evidence.
+
+---
+title: Errors
+description: Interpret Neo Open Server HTTP status codes, stable error envelopes, Function failures, quota throttles, and safe support evidence.
+---
+# Errors
+
+Neo Open Server returns JSON errors with a consistent envelope. Preserve the status, code, message, request ID, and quota headers when debugging; do not paste credentials or full request bodies into public issues.
+
+## Error envelope
+
+```json
+{
+  "error": "Forbidden: API App is not authorized for this operation",
+  "code": "request_failed",
+  "message": "Forbidden: API App is not authorized for this operation"
+}
+```
+
+Some validation failures include `details`. The `error` and `message` fields are human-readable; `code` is the more stable field for client logic, but always confirm a code is documented as stable before branching on it.
+
+## Status groups
+
+| Status | Meaning | Client action |
+|---|---|---|
+| `400` | Invalid request parameters, body, or provider-specific input | Fix the request; do not retry unchanged |
+| `401` | Missing, malformed, expired, revoked, or invalid credential | Stop and correct authentication |
+| `403` | Credential is valid but lacks the needed grant or role | Reduce scope or request the exact permission |
+| `404` | Resource, route, or record not found | Check vanity, slug, ID, and workspace |
+| `405` | Method is not accepted | Use a documented method |
+| `413` | Request or result exceeds a size limit | Reduce payload or response size |
+| `422` | Schema or semantic validation failed | Correct fields and retry once |
+| `429` | Quota, burst, or throttle limit reached | Honor `Retry-After` and back off |
+| `500` | Unexpected platform or sandbox failure | Preserve request ID and report |
+| `503` | Dependency or sandbox temporarily unavailable | Back off before a bounded retry |
+
+A write request that times out or returns `5xx` may have partially completed at a provider. Do not blindly retry until you inspect evidence and the Function’s intended idempotency behavior.
+
+## Authentication failures
+
+For `401`:
+
+- confirm the endpoint expects an API App, not a console or OAuth credential;
+- confirm the header is `Authorization: Bearer <app_id>:<secret>`;
+- confirm whitespace, colon, and environment variable substitution;
+- check whether the secret was rotated or revoked;
+- verify the integration is still active.
+
+For `403`, authentication succeeded. Check the exact resource and permission instead of creating a broader credential.
+
+## Function failures
+
+Functions can reject input with `422`, return a deliberate business status, or fail because of a sandbox or platform limit.
+
+Inspect **Functions → Logs** for:
+
+- request ID;
+- active version;
+- duration and timeout;
+- last execution phase;
+- interrupt count;
+- database calls and writes;
+- host result bytes;
+- error code and safe log excerpt.
+
+Common causes include missing validation, an unbounded loop, too many database calls, a result larger than 1 MiB, or a write operation exceeding its allowance.
+
+## Quota failures
+
+Platform quota and throttle responses use `429`. Check whether the failure is:
+
+- workspace monthly request quota;
+- API App burst limit;
+- anonymous IP rate limit;
+- Function call allowance;
+- Function host-call allowance;
+- Function write-call allowance.
+
+Honor `Retry-After`, reduce polling, page through smaller results, or separate batch traffic into its own API App. Increasing a plan is not the only remedy.
+
+## Safe evidence to share
+
+When requesting help, include:
+
+- environment and approximate time;
+- HTTP method and route template without secrets;
+- status and error code;
+- platform request ID;
+- relevant quota headers;
+- whether the request was read-only or mutating;
+- caller/API App label;
+- Function version for a Function failure.
+
+Do not share:
+
+- API App, OAuth, or storage credentials;
+- complete Authorization headers;
+- customer records or personal data;
+- private storage URLs;
+- large request or response bodies;
+- screenshots that accidentally include credentials.
+
+## Build resilient clients
+
+- Distinguish authentication, authorization, validation, throttle, and server errors.
+- Do not retry a `400`, `403`, `404`, `405`, or `422` unchanged.
+- Add bounded exponential backoff and jitter for transient `429` or `503`.
+- Stop retrying non-idempotent writes after an ambiguous outcome.
+- Log status, code, and request ID, not credentials.
+- Make base URLs and credentials environment-specific.
+- Surface quota pressure to the integration owner.
+
+For credential setup, see [API Apps](/integrate/api-apps). For exact permissions, see [Authorization](/concepts/authorization).
+
+---
+
+## Function API Reference
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/api/function
+
+Invoke published Neo Functions through workspace-scoped URLs with method restrictions and explicit execute grants.
+
+---
+title: Function API Reference
+description: Invoke published Neo Functions through workspace-scoped URLs with method restrictions and explicit execute grants.
+---
+# Function API Reference
+
+A published Function is invoked through a workspace-scoped URL:
+
+```text
+/api/v1/u/<workspace-vanity>/functions/<function-slug>
+```
+
+A Function may also define a path suffix:
+
+```text
+/api/v1/u/<workspace-vanity>/functions/<function-slug>/<path...>
+```
+
+The suffix is passed to the active Function version as request context. It does not select a different Function.
+
+## Authentication
+
+All Function API calls require an API App:
+
+```http
+Authorization: Bearer <app_id>:<secret>
+```
+
+The app must have an `execute` grant for that exact Function. OAuth tokens, CodeVault tokens, console sessions, and anonymous access are not accepted for public Function invocation.
+
+## Invocation requirements
+
+Before the Function source runs:
+
+1. API App credentials are authenticated.
+2. API App burst limit is checked.
+3. Function rollout is enabled for the workspace.
+4. Function and workspace ownership match.
+5. Execute permission is verified.
+6. The request method is in the Function’s configured allowed methods.
+7. The Function is enabled and not administratively suspended.
+8. Workspace quota and Function allowances are reserved.
+
+This order matters: authorization failures do not consume monthly request quota, while accepted invocations are metered.
+
+## Send a request
+
+```bash
+curl --request POST 'https://neo-open-server.wangyitu.tech/api/v1/u/demo/functions/orders/quote' \
+  --header 'Authorization: Bearer <app_id>:<secret>' \
+  --header 'Content-Type: application/json' \
+  --data '{ "items": [{ "sku": "neo-001", "quantity": 2 }] }'
+```
+
+Allowed methods are configured per Function. Do not assume every Function accepts `POST`; a `405` response reports the configured methods in its error details.
+
+## Response contract
+
+The response status and body are defined by the active Function version. A Function can deliberately return a business error such as `422`, a successful JSON document, or `204` with no body.
+
+Neo adds:
+
+```text
+X-Request-ID: request-id
+```
+
+Quota-related failures may include `Retry-After`. Log the Function version, request ID, status, and error code; do not log credentials.
+
+## Function context
+
+A Function receives a context object that includes request information such as method, headers, body, path suffix, and request ID, plus the explicitly configured database host API. It cannot read Worker secrets, arbitrary D1, npm packages, or caller credentials.
+
+A minimal response shape is:
+
+```js
+return {
+  status: 200,
+  body: { ok: true }
+};
+```
+
+For authoring, testing, and version activation, see [Create and Publish a Function](/build/functions/create-and-publish).
+
+## Limits
+
+| Resource | Public invocation limit |
+|---|---|
+| Wall clock | 10 seconds |
+| Interrupts | 50,000 |
+| Database host calls | 20 |
+| Write calls | 10 |
+| Single host result | 1 MiB |
+| Total host results | 4 MiB |
+| Response body | 1 MiB |
+
+Workspace plans may impose lower monthly Function call, host-call, or write-call allowances.
+
+## Retry behavior
+
+The platform does not make a mutating Function idempotent automatically. For read-only Functions, use bounded backoff after transient `429` or `503`. For writes, retry only according to the Function’s documented idempotency contract. After a timeout or `5xx`, inspect diagnostics before repeating the call.
+
+## Diagnostics
+
+Functions → Logs shows request ID, active version, duration, timeout, phase, interrupts, database calls, writes, result sizes, status, and safe log excerpt. This evidence is more useful than a complete request body when reporting a failure.
+
+For implementation guidance, see [Function Bindings](/build/functions/bindings) and [Function Diagnostics](/build/functions/diagnostics). For credential setup, see [API Authentication](/api/authentication).
+
+---
+
+## OAuth API Reference
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/api/oauth
+
+Implement Neo Authorization Code Flow with state, S256 PKCE, token exchange, userinfo, revocation, and introspection.
+
+---
+title: OAuth API Reference
+description: Implement Neo Authorization Code Flow with state, S256 PKCE, token exchange, userinfo, revocation, and introspection.
+---
+# OAuth API Reference
+
+Neo Open Server can act as an OAuth 2.0 Authorization Server for its own user accounts. The current implementation supports Authorization Code Flow only, requires a secure `state`, requires S256 PKCE, and issues access tokens with the `profile` scope.
+
+OAuth clients are personal-account scoped in the current phase. OAuth access tokens are not general API App credentials.
+
+## Flow overview
+
+```text
+Third-party app                Browser user                  Neo
+──────────────                 ─────────────                 ───
+Generate state + PKCE
+Redirect user ───────────────► /oauth/authorize
+                               Sign in and approve ───────► authorization request
+                               ◄──────────────────────────── redirect with code
+Exchange code + verifier ──────────────────────────────────► /api/oauth/token
+Receive access token
+Call profile endpoint ─────────────────────────────────────► /api/oauth/userinfo
+```
+
+## Authorization request
+
+Direct the user to:
+
+```text
+https://neo-open-server.wangyitu.tech/oauth/authorize?client_id=<client_id>&redirect_uri=<redirect_uri>&response_type=code&scope=profile&state=<state>&code_challenge=<challenge>&code_challenge_method=S256
+```
+
+Required parameters:
+
+| Parameter | Requirement |
+|---|---|
+| `client_id` | Registered OAuth client ID |
+| `redirect_uri` | Exact registered HTTPS redirect URI |
+| `response_type` | Must be `code` |
+| `scope` | `profile` |
+| `state` | Unpredictable value bound to the user session |
+| `code_challenge` | Base64url SHA-256 of the code verifier |
+| `code_challenge_method` | Must be `S256` |
+
+HTTP redirect URIs are accepted only for exact `localhost` and `127.0.0.1` development origins. Fragments, credentials, and non-exact redirect URIs are rejected.
+
+After the user approves, Neo redirects to the registered URI with the authorization `code` and original `state`. Reject the response if state is missing or does not match.
+
+## Exchange the code
+
+```bash
+curl --request POST 'https://neo-open-server.wangyitu.tech/api/oauth/token' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "grant_type": "authorization_code",
+    "code": "<authorization_code>",
+    "client_id": "<client_id>",
+    "client_secret": "<client_secret>",
+    "redirect_uri": "<redirect_uri>",
+    "code_verifier": "<code_verifier>"
+  }'
+```
+
+A successful response contains:
+
+```json
+{
+  "access_token": "<access_token>",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "scope": "profile"
+}
+```
+
+Authorization codes are short-lived and single-use. Do not exchange the same code twice.
+
+## Get profile information
+
+```bash
+curl 'https://neo-open-server.wangyitu.tech/api/oauth/userinfo' \
+  --header 'Authorization: Bearer <oauth_access_token>'
+```
+
+With `profile` scope, the response includes the user’s `sub`, email, name, personal-account vanity, and account ID. Do not treat these fields as authorization to access workspace Quick APIs, Functions, or storage.
+
+## Revoke a token
+
+```bash
+curl --request POST 'https://neo-open-server.wangyitu.tech/api/oauth/revoke' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "token": "<access_token>",
+    "client_id": "<client_id>",
+    "client_secret": "<client_secret>"
+  }'
+```
+
+The endpoint returns `{ "revoked": true }`. Unknown and expired tokens still return a successful revocation response so callers cannot use the endpoint to probe token validity.
+
+## Introspect a token
+
+```bash
+curl --request POST 'https://neo-open-server.wangyitu.tech/api/oauth/introspect' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "token": "<access_token>",
+    "client_id": "<client_id>",
+    "client_secret": "<client_secret>"
+  }'
+```
+
+An inactive token returns `{ "active": false }`. An active token returns active state, token type, scope, subject, client ID, expiration, and issuer.
+
+## Client security checklist
+
+- [ ] Generate at least 128 bits each for `state` and PKCE verifier.
+- [ ] Store the verifier server-side or in a secure session.
+- [ ] Validate `state` before using the code.
+- [ ] Use an exact HTTPS redirect URI.
+- [ ] Keep the client secret confidential.
+- [ ] Request only `profile`.
+- [ ] Handle one-hour token expiration.
+- [ ] Revoke tokens when a user disconnects.
+- [ ] Do not send OAuth tokens to Quick API or Function endpoints.
+
+For a task-oriented client setup guide, see [OAuth Apps](/integrate/oauth). For credential differences, see [API Authentication](/api/authentication).
+
+---
+
+## Quick API Reference
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/api/quick-api
+
+Call public Quick API schema, list, filter, create, read, update, and delete endpoints with API App credentials.
+
+---
+title: Quick API Reference
+description: Call public Quick API schema, list, filter, create, read, update, and delete endpoints with API App credentials.
+---
+# Quick API Reference
+
+A Quick API exposes a schema and record operations through a workspace-scoped URL. The path contains the workspace vanity and the Quick API slug:
+
+```text
+/api/v1/u/<workspace-vanity>/databases/<quick-api-slug>
+```
+
+Send API App credentials for granted resources. Anonymous access can optionally expose read operations, and anonymous write can optionally permit mutations; anonymous requests remain rate-limited and metered.
+
+## Authorization
+
+| Operation | API App grant | Anonymous setting |
+|---|---|---|
+| Read schema or records | `read` or `read_write` | `anonymous_access` |
+| Create, update, or delete | `write` or `read_write` | `anonymous_write` |
+
+Anonymous write does not imply anonymous read. Configure the two switches independently.
+
+## Endpoints
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/api/v1/u/{vanity}/databases/{sourceSlug}` | Read the public schema |
+| `GET` | `/api/v1/u/{vanity}/databases/{sourceSlug}/items` | List records |
+| `POST` | `/api/v1/u/{vanity}/databases/{sourceSlug}/items` | Create a record |
+| `GET` | `/api/v1/u/{vanity}/databases/{sourceSlug}/items/{itemId}` | Read one record |
+| `PUT` | `/api/v1/u/{vanity}/databases/{sourceSlug}/items/{itemId}` | Replace/update a record |
+| `PATCH` | `/api/v1/u/{vanity}/databases/{sourceSlug}/items/{itemId}` | Apply a record update |
+| `DELETE` | `/api/v1/u/{vanity}/databases/{sourceSlug}/items/{itemId}` | Delete a record |
+
+## Authentication header
+
+```http
+Authorization: Bearer <app_id>:<secret>
+```
+
+For credential setup and grant review, see [API Authentication](/api/authentication).
+
+## Read the schema
+
+```bash
+curl 'https://neo-open-server.wangyitu.tech/api/v1/u/demo/databases/products' \
+  --header 'Authorization: Bearer <app_id>:<secret>'
+```
+
+The response includes the resource ID, title, and field definitions:
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": "quick-api-id",
+    "title": "Products",
+    "schema": [
+      {
+        "id": "sku",
+        "name": "SKU",
+        "type": "text",
+        "options": null
+      }
+    ]
+  }
+}
+```
+
+Field `type` can be `text`, `long_text`, `number`, `boolean`, `date`, `datetime`, `select`, `email`, `phone`, `url`, `file`, `image`, `json`, `uuid`, or `color`.
+
+## List and filter records
+
+```bash
+curl 'https://neo-open-server.wangyitu.tech/api/v1/u/demo/databases/products/items?page=1&pageSize=20&sortField=created_at&sortOrder=desc&filter.status=active&search=neo' \
+  --header 'Authorization: Bearer <app_id>:<secret>'
+```
+
+| Query | Meaning |
+|---|---|
+| `page` | One-based page number |
+| `pageSize` | Page size, capped at `100` |
+| `search` | Case-insensitive text search |
+| `filter.<fieldKey>` | Exact equality on a defined field |
+| `sortField` | `created_at`, `updated_at`, or a field key |
+| `sortOrder` | `asc` or `desc`; default is descending |
+
+A successful list response contains `items`, `total`, `page`, and `pageSize`.
+
+## Create a record
+
+```bash
+curl --request POST 'https://neo-open-server.wangyitu.tech/api/v1/u/demo/databases/products/items' \
+  --header 'Authorization: Bearer <app_id>:<secret>' \
+  --header 'Content-Type: application/json' \
+  --data '{ "properties": { "sku": "neo-001", "status": "active" } }'
+```
+
+Only include fields defined by the schema. Required values, types, select choices, and formats are validated before a record is stored. A successful create returns `201` with `data.item`.
+
+## Read, update, and delete one record
+
+```bash
+curl 'https://neo-open-server.wangyitu.tech/api/v1/u/demo/databases/products/items/item-id' \
+  --header 'Authorization: Bearer <app_id>:<secret>'
+```
+
+For `PUT` or `PATCH`, send the same `{ "properties": { ... } }` shape. For `DELETE`, send no request body. The delete response confirms the deleted ID.
+
+## Response metadata
+
+Public Quick API responses include an `X-Request-ID` header and may include quota headers:
+
+```text
+X-Request-ID: request-id
+X-Quota-Limit: monthly-quota
+X-Quota-Remaining: remaining-requests
+X-Quota-Reset: period-end
+```
+
+Preserve these headers and the status code when debugging. Do not log the credential.
+
+## Client checklist
+
+- [ ] Base URL and credential are environment-specific.
+- [ ] The app has only the required grant.
+- [ ] List calls use explicit pagination.
+- [ ] Filters use schema field keys.
+- [ ] Writes are not retried unchanged after an ambiguous outcome.
+- [ ] Request IDs are logged for support.
+
+For generated OpenAPI contracts, see [Quick API OpenAPI](/build/quick-apis/openapi). For failure handling, see [Errors](/api/errors).
+
+---
+
+## Storage API Reference
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/api/storage
+
+List, upload, inspect, download, and delete files through workspace-scoped Storage APIs with explicit read and write grants.
+
+---
+title: Storage API Reference
+description: List, upload, inspect, download, and delete files through workspace-scoped Storage APIs with explicit read and write grants.
+---
+# Storage API Reference
+
+A storage configuration is exposed through:
+
+```text
+/api/v1/u/<workspace-vanity>/storage/<storage-slug>
+```
+
+File operations use the same API App model as Quick APIs. A caller receives access only to the explicitly granted storage configuration, not to every configuration owned by the workspace.
+
+## Authorization
+
+| Operation | API App grant | Anonymous setting |
+|---|---|---|
+| List files, read metadata, read content | `read` or `read_write` | `anonymous_access` |
+| Upload or delete | `write` or `read_write` | `anonymous_write` |
+
+Anonymous requests are metered and rate-limited by API and client IP. Anonymous write does not imply anonymous read.
+
+## Endpoints
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/api/v1/u/{vanity}/storage/{slug}/files` | List files |
+| `POST` | `/api/v1/u/{vanity}/storage/{slug}/files` | Upload a file |
+| `GET` | `/api/v1/u/{vanity}/storage/{slug}/files/{id}` | Read one file record |
+| `DELETE` | `/api/v1/u/{vanity}/storage/{slug}/files/{id}` | Soft-delete a file |
+| `GET` | `/api/v1/u/{vanity}/storage/{slug}/files/{id}/content` | Read or download content |
+
+The workspace-scoped public API does not expose share-link management, review, restore, permanent delete, or storage configuration administration. Those operations are performed in the console or through personal compatibility APIs.
+
+## List files
+
+```bash
+curl 'https://neo-open-server.wangyitu.tech/api/v1/u/demo/storage/assets/files?page=1&pageSize=20' \
+  --header 'Authorization: Bearer <app_id>:<secret>'
+```
+
+The response is wrapped in `data` and includes file metadata such as ID, name, key, public URL, size, content type, checksum, provider, status, download limits, expiry, and timestamps. It does not include provider credentials.
+
+## Upload a file
+
+Use `multipart/form-data`:
+
+```bash
+curl --request POST 'https://neo-open-server.wangyitu.tech/api/v1/u/demo/storage/assets/files' \
+  --header 'Authorization: Bearer <app_id>:<secret>' \
+  --form 'file=@./cover.png' \
+  --form 'folder=docs' \
+  --form 'expiresAt=2026-09-27T00:00:00Z' \
+  --form 'downloadLimit=100'
+```
+
+| Field | Meaning |
+|---|---|
+| `file` | Required file part |
+| `folder` | Optional object-key folder |
+| `expiresAt` | Optional future expiry time |
+| `downloadLimit` | Optional maximum from `0` to `1,000,000` |
+
+The request and file must not exceed 25 MiB. Executable and script file types are blocked. Content is checksummed, and exact duplicate content is rejected with `409`. A successful upload returns `201` with file metadata and the provider public URL.
+
+A future `expiresAt` affects later downloads. Neo does not necessarily delete the object immediately at expiry; download checks and maintenance mark or reject expired files according to platform behavior.
+
+## Read metadata
+
+```bash
+curl 'https://neo-open-server.wangyitu.tech/api/v1/u/demo/storage/assets/files/file-id' \
+  --header 'Authorization: Bearer <app_id>:<secret>'
+```
+
+The response is wrapped in `data`. Metadata can include audit-oriented fields such as status, download count, provider, and configured limits, but not provider credentials.
+
+## Read content
+
+```bash
+curl --location 'https://neo-open-server.wangyitu.tech/api/v1/u/demo/storage/assets/files/file-id/content' \
+  --header 'Authorization: Bearer <app_id>:<secret>'
+```
+
+For non-GitHub providers, Neo returns a `302` redirect to the provider’s public URL. For GitHub storage, Neo fetches the content with the stored server-side token and streams it as an attachment. Both paths enforce read access, expiry, and download limits before delivery.
+
+Do not cache the redirect URL as a permanent authorization decision. Provider URLs can be public, CDN-cached, or changed by the storage configuration.
+
+## Delete a file
+
+```bash
+curl --request DELETE 'https://neo-open-server.wangyitu.tech/api/v1/u/demo/storage/assets/files/file-id' \
+  --header 'Authorization: Bearer <app_id>:<secret>'
+```
+
+Workspace-scoped delete performs a soft delete and returns `204`. It does not permanently remove the provider object. Permanent deletion is a separate console operation that also removes provider content where possible.
+
+## Errors and metadata
+
+Responses include `X-Request-ID`; quota failures may include `Retry-After` and quota headers. Common storage-specific failures include:
+
+| Status | Code | Meaning |
+|---|---|---|
+| `409` | `duplicate_file` | Exact content already exists |
+| `413` | `file_too_large` | File exceeds 25 MiB |
+| `415` | `blocked_file_type` | Executable or script file |
+| `422` | `invalid_expiry` | Missing or past expiry time |
+| `422` | `invalid_limit` | Download limit outside range |
+| `429` | `download_limit_reached` | File download allowance exhausted |
+| `502` | `provider_upload_failed` | Provider rejected upload |
+
+For provider setup, see [S3-Compatible Storage](/storage/providers/s3-compatible), [Cloudinary Storage](/storage/providers/cloudinary), or [GitHub Storage](/storage/providers/github).
+
+---
+
+## Function Quick API Bindings
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/build/functions/bindings
+
+Configure explicit Function-to-Quick-API access, choose read-only or read-write scope, and manage schema drift safely.
+
+---
+title: Function Quick API Bindings
+description: Configure explicit Function-to-Quick-API access, choose read-only or read-write scope, and manage schema drift safely.
+---
+# Function Quick API Bindings
+
+A Function binding is an explicit bridge between one Function and one Quick API. It does not give the caller direct record access and it does not expose D1 to Function source. It is the only database host surface available inside the sandbox.
+
+## Binding model
+
+```text
+Function
+└── Binding
+    ├── Quick API resource
+    ├── permission: read or read_write
+    └── confirmed schema identity
+```
+
+Prefer one read-only binding. Add read-write only when the Function is intentionally responsible for a validated mutation.
+
+## Choose read-only
+
+Read-only is appropriate for:
+
+- looking up one record;
+- filtering a collection;
+- aggregating values;
+- validating a reference;
+- returning a projection;
+- enriching a response.
+
+Read-only cannot mutate records, but it can still consume host-call budget and return too much data. Keep queries bounded and summarize results in the Function response.
+
+## Choose read-write
+
+Read-write is appropriate when a Function is the controlled write path for:
+
+- creating a validated record;
+- updating a state machine;
+- recording an event;
+- transforming an external payload before storage;
+- implementing an idempotent mutation.
+
+Before enabling write access, document:
+
+- request idempotency behavior;
+- required input;
+- forbidden input;
+- what happens when a write partially times out;
+- who repairs duplicate or missing records;
+- expected writes per invocation;
+- rollback or compensation path.
+
+## Confirm schema drift
+
+Functions observe the Quick API schema when a binding is established. If the schema later changes, binding safety checks can require explicit confirmation.
+
+Do not confirm blindly. Compare:
+
+- renamed fields;
+- type changes;
+- new required fields;
+- removed fields;
+- changed choices;
+- unique keys;
+- public access changes.
+
+A Function that references an old field can otherwise compile or validate while returning runtime failures.
+
+## Keep calls bounded
+
+Each public invocation allows at most 20 database host calls and 10 write calls. A binding permission does not create a separate call allowance.
+
+Patterns that commonly exceed budgets include:
+
+- querying once per array item;
+- recursive graph traversal;
+- reading every page;
+- retrying failed writes in a loop;
+- calling the database inside a long validation loop;
+- copying all records into the response.
+
+Use one query when possible, return a summary, and move batch workflows outside the request path.
+
+## Validate before binding
+
+Before granting a Function write access, test:
+
+- valid body;
+- missing required field;
+- wrong type;
+- empty collection;
+- unique-key conflict;
+- record not found;
+- storage limit or provider failure where relevant;
+- result near 1 MiB.
+
+Confirm a failure does not leave an unintended partial mutation unless that behavior is explicitly documented.
+
+## Binding review checklist
+
+- [ ] The Function explains why direct API access is insufficient.
+- [ ] Read-only is used unless a mutation is required.
+- [ ] Only one Quick API is bound.
+- [ ] The schema identity is current.
+- [ ] Expected host calls are measured.
+- [ ] Expected writes are measured.
+- [ ] A timeout or ambiguous write plan exists.
+- [ ] A versioned test record is available.
+- [ ] Execute access remains limited to one API App.
+
+Continue with [Function Diagnostics](/build/functions/diagnostics).
+
+---
+
+## Create and Publish a Function
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/build/functions/create-and-publish
+
+Build a sandboxed request Function, bind a Quick API safely, test and publish a version, and diagnose public invocations.
+
+---
+title: Create and Publish a Function
+description: Build a sandboxed request Function, bind a Quick API safely, test and publish a version, and diagnose public invocations.
+---
+# Create and Publish a Function
+
+A Function is a versioned request handler. Use it when a public caller needs validation, normalization, aggregation, or a stable contract that should not expose database records directly. Do not add a Function when a plain Quick API already satisfies the caller.
+
+## 1. Create the Function
+
+Open **Functions** and create a new resource. Configure:
+
+- name;
+- slug;
+- description;
+- allowed HTTP methods;
+- initial source.
+
+The slug is used in the public URL:
+
+```text
+/api/v1/u/<workspace-vanity>/functions/<function-slug>
+```
+
+A Function has draft source and published versions. A public request never executes an unsaved draft; it executes the active published version.
+
+## 2. Start from the request template
+
+A minimal Function receives a request context and returns JSON-serializable output:
+
+```js
+async function main(ctx) {
+  const input = ctx.request.body || {};
+
+  if (!input.title) {
+    return { status: 422, body: { error: 'title is required' } };
+  }
+
+  return {
+    status: 200,
+    body: { received: input.title }
+  };
+}
+```
+
+The sandbox does not expose Worker secrets, environment variables, arbitrary SQL, npm packages, or caller credentials. It can only call the explicitly bound database host API.
+
+## 3. Bind a Quick API
+
+Add a database binding and prefer **read-only** until the write contract is stable. A binding names which Quick API the Function may access; it does not grant public API Apps direct access to that Quick API.
+
+For each binding, record:
+
+- why the Function needs it;
+- whether reads are sufficient;
+- which write operation is allowed;
+- expected calls per invocation;
+- rollback or repair behavior if a write partially fails.
+
+Write access requires explicit confirmation. Prefer one validating Function write path over giving many API Apps direct record write grants.
+
+## 4. Test before granting access
+
+Use **Test** with:
+
+- an empty body;
+- a minimal valid body;
+- a body that uses every accepted field;
+- invalid JSON;
+- missing required values;
+- types in the wrong shape;
+- a body at the expected maximum size;
+- a record-not-found path.
+
+Test results show request ID, status, duration, database calls, writes, and result size. A write test is a real mutation; use disposable records or a dedicated test database.
+
+## 5. Sandbox budgets
+
+Each public invocation is bounded by:
+
+| Resource | Limit |
+|---|---|
+| Wall clock | 10 seconds |
+| Interrupts | 50,000 |
+| Database host calls | 20 |
+| Write calls | 10 |
+| Single host result | 1 MiB |
+| Total host results | 4 MiB |
+| Response body | 1 MiB |
+
+The workspace plan can add lower monthly Function call, host-call, or write-call allowances. Design Functions to return summaries or paginated data rather than copying a full collection into the response.
+
+## 6. Publish a version
+
+When the draft is valid:
+
+1. Validate source.
+2. Review bindings and expected budgets.
+3. Create a version.
+4. Activate that version.
+5. Test the public endpoint with a non-production API App or controlled credential.
+6. Grant execute permission only after behavior is verified.
+
+A version number gives you a stable reference for logs and rollback. Avoid editing a published version’s meaning in place; publish a new version.
+
+## 7. Grant access
+
+Create an API App for each integration, then grant it `execute` on this Function only. This is often safer than granting direct Quick API access because:
+
+- callers cannot bypass validation;
+- response fields can be reduced;
+- database shape can evolve behind the Function URL;
+- all mutations flow through one monitored path.
+
+See [API Apps](/integrate/api-apps).
+
+## 8. Diagnose invocations
+
+Open **Functions → Logs** and select a request. Diagnostics include:
+
+- request ID, version, source, method, and path;
+- duration and configured timeout;
+- status and error code;
+- interrupt count;
+- last execution phase;
+- database calls and writes;
+- host result bytes;
+- API App label;
+- safe log excerpt.
+
+If a call times out, first look for an unbounded query or loop, then review database call counts and result sizes. Do not retry a write Function blindly until you know whether the first request committed.
+
+## 9. Release checklist
+
+- [ ] Draft source has no placeholder behavior.
+- [ ] Inputs and outputs are documented.
+- [ ] Read-only bindings are used wherever possible.
+- [ ] Tests cover success, validation failure, and not-found paths.
+- [ ] Result size remains comfortably below 1 MiB.
+- [ ] A version is active.
+- [ ] Execute grant is limited to one Function and one API App.
+- [ ] Logs show expected request IDs and budgets.
+
+---
+
+## Function Diagnostics
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/build/functions/diagnostics
+
+Read invocation logs, isolate timeout and quota causes, collect safe evidence, and decide when to retry a Function request.
+
+---
+title: Function Diagnostics
+description: Read invocation logs, isolate timeout and quota causes, collect safe evidence, and decide when to retry a Function request.
+---
+# Function Diagnostics
+
+Function diagnostics connect a public request to its active version, execution phase, resource budgets, and safe log excerpt. Use them before changing code, grants, or plans.
+
+## Open an invocation
+
+Open **Functions → Logs**, then select a request or search by request ID. The invocation record shows:
+
+- request ID;
+- Function version;
+- source and API App label;
+- method, path, and time;
+- HTTP status or error code;
+- duration and timeout;
+- execution phase;
+- interrupt count;
+- database calls and writes;
+- host result bytes;
+- response size;
+- safe log excerpt.
+
+The request ID is the primary reference for support and cross-repo investigation.
+
+## Identify the failing layer
+
+| Observation | Likely cause |
+|---|---|
+| `401` before invocation | Credential missing or invalid |
+| `403` before invocation | Missing execute grant |
+| `404` | Wrong vanity, slug, route, or suspended resource |
+| `422` from Function | Input validation |
+| Timeout near 10 seconds | Long query, loop, external wait, or unbounded work |
+| Interrupt count at 50,000 | CPU-intensive loop |
+| Database calls at 20 | Too many host reads |
+| Writes at 10 | Too many mutations |
+| Host result near 1 MiB | One result too large |
+| Total host results near 4 MiB | Too much data read |
+| Response near 1 MiB | Response needs pagination or projection |
+| `429` | Workspace quota, App burst, or Function allowance |
+| `503 sandbox_busy` | Admission control or sandbox capacity |
+
+## Diagnose a timeout
+
+Look at phase, database calls, writes, and host result bytes together.
+
+1. If database calls are high, reduce N+1 queries.
+2. If host bytes are high, query fewer fields or fewer records.
+3. If interrupts are high, optimize the loop or computation.
+4. If duration is high but calls are low, inspect waiting or repeated retries.
+5. If writes are involved, determine whether the request may already have committed.
+
+Do not automatically retry an ambiguous write. First inspect the bound Quick API and caller evidence.
+
+## Diagnose validation failures
+
+For `422`:
+
+- inspect the exact request body shape;
+- compare field names and types to the current schema;
+- check required fields;
+- check select choices and formats;
+- confirm the active Function version;
+- reproduce with the smallest body;
+- make the error response more specific before publishing again.
+
+A broad `400`/`422` message is a product bug because it forces callers to guess.
+
+## Diagnose quota and throttle failures
+
+Determine which limit was reached:
+
+- workspace monthly requests;
+- API App burst limit;
+- Function call allowance;
+- host-call allowance;
+- write-call allowance;
+- anonymous IP rate limit.
+
+Read the quota headers and `Retry-After` where present. If traffic is valid but too frequent, redesign polling or pagination. If traffic is unexpected, identify the API App and source before increasing any plan.
+
+## Collect safe evidence
+
+Include:
+
+- request ID;
+- time and environment;
+- route template;
+- status and error code;
+- active version;
+- duration, phase, interrupts, calls, writes, and result sizes;
+- API App label;
+- relevant quota headers.
+
+Do not include Authorization headers, credentials, full customer records, private file URLs, or large request bodies.
+
+## Escalation template
+
+```text
+Environment: production
+Time: 2026-08-27T10:00:00Z
+Request ID: <request-id>
+Function: <slug>
+Version: v3
+Method/path: POST /api/v1/u/<vanity>/functions/<slug>
+Status/error: 422 validation_failed
+Duration / phase: 92ms / executing
+Calls/writes: 2 / 1
+Expected behavior: ...
+Actual behavior: ...
+Safe body shape: {"title": string}
+```
+
+## See also
+
+- [Create and Publish a Function](/build/functions/create-and-publish)
+- [Function bindings](/build/functions/bindings)
+- [Errors](/api/errors)
+
+---
+
+## Create a Quick API
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/build/quick-apis/create
+
+Define a Quick API schema, configure fields and uniqueness, manage records, and publish a safe public REST endpoint.
+
+---
+title: Create a Quick API
+description: Define a Quick API schema, configure fields and uniqueness, manage records, and publish a safe public REST endpoint.
+---
+# Create a Quick API
+
+A Quick API is a schema-backed collection of JSON records with a management workbench and a public REST URL. Design the contract first; changing a schema later can affect callers, Functions, imports, and OpenAPI clients.
+
+## 1. Create the resource
+
+Open **Quick APIs** and choose create. Provide:
+
+- a human-readable name;
+- a stable slug for the URL;
+- a short description;
+- the workspace that should own the resource.
+
+The slug becomes part of the public endpoint:
+
+```text
+/api/v1/u/<workspace-vanity>/databases/<source-slug>/items
+```
+
+Prefer stable, boring slugs. Renaming a public namespace is a caller-visible breaking change.
+
+## 2. Add fields
+
+The schema editor supports field types including:
+
+- text and long text;
+- number and boolean;
+- date, datetime, and time;
+- select with choices;
+- email, phone, URL, UUID, color;
+- JSON;
+- file and image references.
+
+For each field decide:
+
+| Property | Question |
+|---|---|
+| Public read | Should every authorized reader see this field? |
+| Public write | Should API callers create or update it? |
+| Required | Is the product invalid without it? |
+| Unique | Does this field identify one record? |
+| Description | Can a future caller understand it without asking you? |
+
+Add only fields a real caller needs. Internal workflow state, temporary migration flags, and personal notes should not become public contract by accident.
+
+## 3. Use unique fields deliberately
+
+A single field or combination of fields can enforce uniqueness. Good candidates include external IDs, stable slugs, emails in a narrow scoped table, or `(tenant, external_id)` combinations.
+
+Do not mark a timestamp, mutable status, or free-text label unique merely to prevent duplicates; use validation or a Function instead. A unique constraint should represent identity, not popularity.
+
+## 4. Manage records
+
+The data workbench supports browsing, searching, filtering, sorting, pagination, record creation and editing, batch selection, and JSON/CSV import and export.
+
+For deterministic test data:
+
+1. Create one minimal valid record.
+2. Create one record that uses every field type.
+3. Exercise list, read, update, and delete before granting external access.
+4. Export the sample data so the contract can be reproduced.
+
+Avoid importing a production dump into a test API solely for visual verification. Use synthesized values that preserve shape without exposing personal or customer data.
+
+## 5. Configure public access
+
+Access is determined by API App grants, not by the schema alone. A field marked public is still only returned to a caller that can read the resource.
+
+Before enabling any anonymous behavior:
+
+- confirm every field is safe for unauthenticated readers;
+- confirm file and image references cannot reveal private URLs;
+- confirm write traffic has size, rate, and abuse controls;
+- decide who monitors the workspace quota and storage usage;
+- document the public URL as stable.
+
+## 6. Inspect OpenAPI
+
+The Quick API console can generate an OpenAPI 3.1 document for the current schema and access contract. Use it to:
+
+- generate a typed client;
+- review field names and response shape;
+- compare a proposed schema change;
+- share an integration contract without granting console access.
+
+Download or preview the document before publishing a breaking change. Update callers and Functions before activating the new schema.
+
+## 7. Call the endpoint
+
+For a complete request example, see [Call a Quick API](/integrate/call-quick-api).
+
+A read-only caller uses:
+
+```bash
+curl 'https://neo-open-server.wangyitu.tech/api/v1/u/<vanity>/databases/<source-slug>/items' \
+  --header 'Authorization: Bearer <app_id>:<secret>'
+```
+
+## 8. Schema change checklist
+
+Before changing fields:
+
+- [ ] Export or snapshot current records.
+- [ ] Check Functions bound to this Quick API.
+- [ ] Check API Apps that rely on the field.
+- [ ] Check OpenAPI-generated clients.
+- [ ] Decide whether old records need a default or migration.
+- [ ] Test list, create, update, delete, and import after the change.
+- [ ] Update this documentation site and public examples.
+
+## See also
+
+- [API Apps](/integrate/api-apps) — issue a scoped caller credential.
+- [Create and Publish a Function](/build/functions/create-and-publish) — add validation or a stable request contract.
+- [Usage and Quotas](/usage/overview) — understand requests, database calls, writes, and storage effects.
+
+---
+
+## Quick API OpenAPI
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/build/quick-apis/openapi
+
+Preview, export, and compare OpenAPI 3.1 contracts generated from your Quick API schema.
+
+---
+title: Quick API OpenAPI
+description: Preview, export, and compare OpenAPI 3.1 contracts generated from your Quick API schema.
+---
+# Quick API OpenAPI
+
+Neo Open Server generates an OpenAPI 3.1 document from a Quick API’s current schema and access configuration. The document is a contract artifact: use it to review a change, onboard a caller, or generate a client.
+
+## Preview the contract
+
+Open the Quick API’s API page and inspect the OpenAPI preview before granting access. Verify:
+
+- paths and methods;
+- field names and types;
+- required fields;
+- nullable and optional behavior;
+- select choices;
+- request body examples;
+- item and list response schemas;
+- pagination parameters;
+- error responses.
+
+The preview is generated from current configuration, so it is more reliable than an example copied from an older project.
+
+## Export the document
+
+Export the current document when you:
+
+- create a client library;
+- publish an integration guide;
+- review a pull request that changes the schema;
+- compare staging and production;
+- archive a release contract.
+
+Store the exported document with the caller’s release notes or deployment record. Treat it as source-controlled configuration, not as a disposable download.
+
+## Generate a client
+
+OpenAPI-compatible generators can create clients for TypeScript, Python, Go, Java, and other languages. Before generating:
+
+1. Confirm the workspace and Quick API are stable.
+2. Confirm the caller needs direct Quick API access rather than a Function.
+3. Generate into a dedicated API client module.
+4. Review generated types and required fields.
+5. Add authentication from the environment.
+6. Add timeout and retry policy outside generated request code.
+7. Commit the generated output only if your project has a regeneration plan.
+
+Prefer a Function when callers need a narrower or more stable contract than the underlying records provide.
+
+## Compare a schema change
+
+Before applying a schema change:
+
+```text
+old-v1.json
+proposed-v2.json
+```
+
+Review:
+
+| Change type | Caller impact |
+|---|---|
+| Added optional field | Usually backward-compatible |
+| Added required field | Can break create requests |
+| Removed field | Breaks generated clients and readers |
+| Renamed field | Breaking |
+| Type change | Usually breaking |
+| Changed select choices | May reject previously valid input |
+| Changed unique key | Changes create/update conflict behavior |
+| Changed public access | Changes response shape and exposure |
+
+Update Functions, API Apps, generated clients, tests, and documentation before publishing a breaking schema.
+
+## Document caller assumptions
+
+Alongside OpenAPI, record integration assumptions that the schema cannot express:
+
+- units for numbers and dates;
+- timezone interpretation;
+- who owns IDs;
+- cache lifetime;
+- idempotency expectations;
+- whether an empty value means unknown, none, or not applicable;
+- acceptable pagination depth;
+- rate and burst expectations.
+
+OpenAPI describes shape; it does not replace operational guidance.
+
+## Contract release checklist
+
+- [ ] Export before and after documents.
+- [ ] Identify every breaking difference.
+- [ ] Test one generated client.
+- [ ] Test list, create, update, delete, and validation failure.
+- [ ] Confirm public access only exposes intended fields.
+- [ ] Notify every affected API App owner.
+- [ ] Archive the released document.
+- [ ] Update integration examples in this documentation repository.
+
+For endpoint examples, see [Call a Quick API](/integrate/call-quick-api) or the [Quick API API reference](/api/quick-api).
+
+---
+
+## Manage Quick API Records
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/build/quick-apis/records
+
+Browse, search, filter, import, export, and safely mutate records in a Quick API workbench.
+
+---
+title: Manage Quick API Records
+description: Browse, search, filter, import, export, and safely mutate records in a Quick API workbench.
+---
+# Manage Quick API Records
+
+The Quick API workbench is the operational surface for records. It is convenient for small corrections and validation, but public integrations should use API Apps rather than borrowing a browser session.
+
+## Browse and find records
+
+The data table supports:
+
+- pagination;
+- search;
+- field filters;
+- sorting;
+- selection;
+- batch delete;
+- JSON and CSV import/export.
+
+Start with the narrowest question. For example, filter by status and a date range before searching a broad string. A narrow query is easier to reproduce, reduces payload size, and helps distinguish a data issue from a contract issue.
+
+## Inspect one record
+
+Open a record before editing it and check:
+
+- required fields;
+- select values;
+- date and datetime normalization;
+- URL and email formats;
+- JSON structure;
+- image or file references;
+- whether the field is intended to be public.
+
+A malformed value in one field can break generated clients, Functions, and exports even when the console still renders it.
+
+## Create records deliberately
+
+Create the first records in this order:
+
+1. **Minimal valid record** — only required fields.
+2. **Representative record** — every meaningful field type.
+3. **Boundary record** — longest reasonable text, smallest/largest number, and edge date.
+4. **Invalid examples** — used only in tests, never saved to production.
+
+This exposes missing defaults, unclear descriptions, and accidental required fields before callers depend on the schema.
+
+## Edit and delete
+
+Edits are immediate once accepted. Before deleting:
+
+- check whether an API App still reads the record;
+- check whether a Function uses it as a lookup value;
+- preserve an export snapshot;
+- prefer marking state when the product needs history;
+- confirm no background job will recreate the record unexpectedly.
+
+If true deletion is part of the product contract, document what callers should expect when a record disappears.
+
+## Import data
+
+JSON and CSV import are useful for initial migration, but they are not invisible file uploads. Before importing:
+
+- validate field names against the current schema;
+- normalize booleans, dates, numbers, and empty values;
+- remove internal-only columns;
+- de-identify customer data in non-production workspaces;
+- agree on the unique-key behavior for duplicates;
+- split large sets into reviewable batches;
+- retain the source file outside Neo if it is operational evidence.
+
+Import a small batch first, inspect the result, export it again, and compare the round trip before importing the full dataset.
+
+## Export data
+
+JSON is best for structure and reproducible fixtures. CSV is useful for spreadsheets and stakeholder review. Exports reflect the current schema and public field policy, so treat every downloaded file as potentially sensitive.
+
+If you export production data:
+
+- store it in an approved location;
+- restrict sharing;
+- delete temporary copies;
+- avoid pasting rows into public issues or chat.
+
+## Batch safety
+
+Batch operations can be difficult to undo. Before batch delete:
+
+- apply filters and inspect the matched page count;
+- export the current match;
+- verify filters did not silently reset;
+- prefer smaller batches;
+- confirm who owns the recovery plan;
+- check whether downstream systems cache deleted values.
+
+A filter that is too broad is more dangerous than no filter because the interface may look intentional.
+
+## Keep test and production data separate
+
+Use separate Quick APIs for contracts and real data when behavior is still changing. A dedicated test resource lets you try imports, destructive updates, Functions, and generated clients without making production records part of the experiment.
+
+## See also
+
+- [Create a Quick API](/build/quick-apis/create)
+- [Call a Quick API](/integrate/call-quick-api)
+- [Errors](/api/errors)
+
+---
+
+## Accounts and Workspaces
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/concepts/accounts-and-workspaces
+
+Learn how users, personal workspaces, team workspaces, roles, memberships, and resource ownership work together.
+
+---
+title: Accounts and Workspaces
+description: Learn how users, personal workspaces, team workspaces, roles, memberships, and resource ownership work together.
+---
+# Accounts and Workspaces
+
+A **user** is a person who can sign in. A **workspace account** owns API resources and subscription entitlements. Separating those ideas allows a person to participate in multiple workspaces while keeping Quick APIs, Functions, storage configs, API Apps, quotas, and usage under one resource owner.
+
+## Workspace types
+
+| Type | Created | Best for | Ownership |
+|---|---|---|---|
+| Personal | Automatically for a user | Individual projects and experiments | The originating user |
+| Team | Created explicitly | Shared products and multiple operators | The workspace account |
+
+A personal workspace remains useful even after you join teams. Resources that belong to an individual workflow stay isolated from shared team resources.
+
+## Workspace roles
+
+Team workspaces use explicit memberships. Common roles are:
+
+| Role | Console scope | API resource scope |
+|---|---|---|
+| Owner | Full workspace control and billing decisions | Full workspace resource control |
+| Admin | Manage resources and members within policy | Manage workspace resources |
+| Member | Build and manage permitted resources | Resource-specific access |
+| Viewer | Inspect read-only surfaces where allowed | No implicit public API authority |
+
+Platform administration is separate. A platform admin can operate cross-account administrative surfaces, but workspace resources still belong to the workspace and consume that workspace’s plan.
+
+## Resource ownership
+
+The workspace owns:
+
+- Quick APIs and their records;
+- Functions, versions, bindings, and rollout settings;
+- API Apps, secret hashes, and grants;
+- OAuth Apps registered by the workspace;
+- storage configs, file metadata, and share links;
+- subscriptions, quota counters, usage events, rollups, and adjustments.
+
+This has two important consequences:
+
+1. Removing a person from a team does not delete the team’s API.
+2. A caller cannot escape workspace quota by creating another API App, because quota is attached to the workspace.
+
+## Switching workspaces
+
+The console has a workspace switcher. Switching changes the management context and current workspace claim; it does not move resources or merge quotas.
+
+When debugging, first confirm:
+
+- which workspace is active;
+- which vanity appears in the public URL;
+- which API App made the request;
+- whether the resource belongs to that workspace.
+
+Cross-workspace resource access should fail as though the resource does not exist unless an explicit administrative workflow requires more evidence.
+
+## Members and invitations
+
+Team invitations are tied to the invited email and a token that is stored only as a hash. Invitation links are one-time and can expire or be revoked. Accepting an invitation creates or updates membership for that user; it does not expose credentials from an existing personal workspace.
+
+For safe team operation:
+
+- invite named people instead of sharing one login;
+- grant the lowest role that lets the person complete their job;
+- review memberships after role changes;
+- rotate API App secrets independently when an integration changes owner.
+
+## Quota and plan identity
+
+Plan entitlements and monthly usage counters belong to the workspace. This makes usage transparent to owners and prevents per-app quota fragmentation. API Apps may still have burst controls, but the monthly request allowance is evaluated for the workspace.
+
+See [Usage and Quotas](/usage/overview) for how counters, raw events, rollups, and alerts are connected.
+
+## Design guidance
+
+Use a personal workspace for:
+
+- prototypes;
+- personal automations;
+- APIs whose cost and access belong only to you.
+
+Create a team workspace when:
+
+- more than one person must manage the same resources;
+- billing and quota need shared ownership;
+- production and individual experiments must stay separate;
+- audit evidence needs to name workspace operators.
+
+For caller permissions, continue with [Authorization](/concepts/authorization).
+
+---
+
+## Architecture
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/concepts/architecture
+
+Understand Neo Open Server’s Cloudflare Worker, Preact console, D1 storage, public API namespaces, and background processing.
+
+---
+title: Architecture
+description: Understand Neo Open Server’s Cloudflare Worker, Preact console, D1 storage, public API namespaces, and background processing.
+---
+# Architecture
+
+Neo Open Server runs the browser console, management API, public product APIs, sandboxed Function runtime, and scheduled maintenance in one Cloudflare Worker. Cloudflare D1 is the system of record for accounts, schemas, credentials, grants, usage, and audit evidence.
+
+```text
+Browser
+  │
+  ├── Preact SPA ────────────── management console
+  │
+Cloudflare Worker
+  ├── Router and middleware
+  │     ├── console JWT authentication
+  │     ├── API App authentication
+  │     ├── API Token authentication
+  │     ├── grant checks
+  │     └── rate and quota controls
+  │
+  ├── Quick API service ─────── schema + records
+  ├── Function runtime ──────── sandboxed request execution
+  ├── Storage service ───────── S3-compatible / Cloudinary / GitHub
+  ├── Usage service ─────────── counters, events, rollups, alerts
+  └── Static assets ─────────── built SPA
+  │
+D1 SQLite
+```
+
+## Runtime boundaries
+
+### Worker
+
+The Worker owns request authentication, authorization, quota, routing, response formatting, security headers, and scheduled work. Putting these controls in the Worker prevents a public caller from bypassing console rules by talking directly to storage or D1.
+
+### Preact console
+
+The SPA is a management surface, not an authorization source. It can hide actions for convenience, but every operation is re-authorized by the Worker. The same API can therefore be used by automation later without granting implicit console trust.
+
+### D1
+
+D1 stores durable platform state, including:
+
+- users, accounts, memberships, invitations, and plans;
+- Quick API definitions, field schemas, and records;
+- Function versions, bindings, grants, invocations, rollout, and telemetry;
+- API App identities, secret hashes, and resource grants;
+- storage configs, file metadata, events, and share metadata;
+- usage counters, raw events, rollups, adjustments, and alerts;
+- audit logs and OAuth server state.
+
+Provider object bytes are not copied into D1. D1 stores metadata and evidence while the configured provider stores the object.
+
+## Public URL namespace
+
+Public API resources are namespaced by workspace vanity:
+
+```text
+/api/v1/u/<vanity>/databases/<sourceSlug>/items
+/api/v1/u/<vanity>/functions/<functionSlug>
+/api/v1/u/<vanity>/storage/<storageSlug>/files
+```
+
+The vanity locates a workspace; it does not authenticate the caller. API App credentials and resource grants are still required unless anonymous access was explicitly enabled for a storage config.
+
+## Request layers
+
+A public request passes through several layers:
+
+1. Transport and request-size validation.
+2. API App authentication and burst control.
+3. Workspace plan and monthly quota resolution.
+4. Resource lookup and grant authorization.
+5. Resource-specific execution:
+   - Quick API query or record mutation;
+   - Function sandbox execution with explicit bindings;
+   - Storage provider operation and metadata recording.
+6. Usage accounting.
+7. JSON response, platform request ID, and quota headers where applicable.
+
+This order makes unauthorized, malformed, and resource-not-found failures cheaper than successful execution and prevents them from consuming billable quota unintentionally.
+
+## Function sandbox
+
+Functions execute in a QuickJS-based sandbox. The sandbox receives a request context and an explicit host API for bound Quick APIs. It does not receive Worker environment secrets, raw D1 handles, arbitrary network access, or caller credentials.
+
+Every invocation is constrained by wall timeout, interrupt count, database host calls, writes, result sizes, response size, and account-level budgets. Diagnostics identify the last phase and measured resources, which is more useful than a generic timeout message.
+
+## Background work
+
+The Worker supports hourly scheduled operations such as aggregation, retention, expiry, rollout telemetry, and alert evaluation. Scheduled work is separate from deployment rollback: restoring an old Worker does not undo D1 migrations or already-written usage evidence.
+
+## Separation from documentation
+
+The application and this documentation site are separate repositories. The application can roll back independently without rebuilding docs, and documentation can add pages without redeploying the Worker. Product behavior changes should still be connected in review through cross-repository pull-request links.
+
+Continue with [Accounts and Workspaces](/concepts/accounts-and-workspaces).
+
+---
+
+## Authentication
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/concepts/authentication
+
+Choose the correct Neo Open Server credential for console sessions, public API calls, OAuth integration, and CodeVault sync.
+
+---
+title: Authentication
+description: Choose the correct Neo Open Server credential for console sessions, public API calls, OAuth integration, and CodeVault sync.
+---
+# Authentication
+
+Neo Open Server uses different credential types for different trust boundaries. Choosing the wrong one usually causes unexpected authorization failures or gives an integration more access than it needs.
+
+## Credential model
+
+| Credential | Primary caller | Format | Lifetime | Best for |
+|---|---|---|---|---|
+| Console JWT | Browser | `Authorization: Bearer <jwt>` | Session-bound | Signed-in console operations |
+| API App | Machine integration | `Bearer <app_id>:<secret>` | Secret is rotatable | Public Quick API, Function, and Storage calls |
+| OAuth access token | Third-party web app | OAuth 2.0 bearer token | Short-lived | “Sign in with Neo” profile integration |
+| API Token | Trusted personal client | Bearer token | Revocable long-lived token | CodeVault snippet sync and legacy storage API |
+
+API App credentials are the default choice for calling public API products. OAuth tokens are for user identity delegation, and console JWTs are not meant to be copied into external services.
+
+## Console sessions
+
+Console authentication uses HS256 JWT sessions signed by the Worker. Passwords are hashed with PBKDF2-SHA256 using a random salt and constant-time verification. Password reset rotates the user’s password epoch so old session tokens and dependent long-lived tokens stop working as designed.
+
+Email verification and password reset tokens are one-time, time-limited, and stored only as hashes. Production email delivery uses the configured transactional email provider; local development can expose a safe local link for testing.
+
+## API Apps
+
+An API App authenticates with an app ID and a secret:
+
+```http
+Authorization: Bearer <app_id>:<secret>
+```
+
+Only a hash of the secret is persisted. The full secret is shown once at creation or rotation. If it is lost, rotate it; it cannot be recovered.
+
+Store each credential in a real secret manager or deployment environment, never in Function source code, client-side JavaScript, screenshots, tickets, or documentation examples.
+
+## OAuth tokens
+
+Neo Open Server can act as an OAuth 2.0 authorization server for profile-scoped sign-in flows. Authorization Code flow requires `state` and S256 PKCE. Access tokens are short-lived and intentionally scoped to profile identity rather than console or resource management APIs.
+
+OAuth client secrets and authorization codes are also stored only as hashes. Token revocation and introspection endpoints let an integration remove or inspect token state.
+
+## API Tokens
+
+API Tokens support personal trusted clients such as CodeVault. They can be read-only or read-write and can be revoked. They are not a substitute for resource-specific API Apps when multiple machine integrations must be isolated.
+
+## Request authentication checklist
+
+When a request returns `401`:
+
+1. Confirm the credential family matches the endpoint.
+2. For API Apps, confirm the header includes both app ID and secret with a colon.
+3. Confirm the secret has not been rotated or revoked.
+4. Confirm the account or workspace is active.
+5. Check whether the endpoint explicitly rejects OAuth identity.
+6. Preserve the platform request ID and error code for support.
+
+When a request returns `403`, authentication succeeded but authorization failed. Continue with [Authorization](/concepts/authorization).
+
+## Security practices
+
+- Use one API App per integration and environment.
+- Rotate secrets when an integration owner, host, repository, or deployment pipeline changes.
+- Do not log Authorization headers.
+- Prefer execute-only Function access when a caller does not need direct record access.
+- Keep production, staging, and local credentials separate.
+- Treat every pasted credential as exposed and rotate it.
+
+For exact public request examples, see [Call a Quick API](/integrate/call-quick-api).
+
+---
+
+## Authorization
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/concepts/authorization
+
+Understand resource-specific grants, read/write/execute permissions, anonymous storage access, and least-privilege policy.
+
+---
+title: Authorization
+description: Understand resource-specific grants, read/write/execute permissions, anonymous storage access, and least-privilege policy.
+---
+# Authorization
+
+Authentication answers “which caller is this?” Authorization answers “may this caller perform this exact operation on this resource?” Neo Open Server evaluates grants after authentication and before quota-consuming execution.
+
+## Grant dimensions
+
+A grant has three essential parts:
+
+```text
+API App + resource + permission
+```
+
+For example:
+
+| API App | Resource | Permission | Result |
+|---|---|---|---|
+| `metrics-worker` | `website-events` Quick API | read | May list and read records |
+| `content-bot` | `content` Quick API | read_write | May read, create, update, and delete records |
+| `checkout` | `create-order` Function | execute | May invoke only that Function |
+| `asset-pipeline` | `media` storage config | write | May upload to that storage config |
+
+The same API App can have different permissions for different resources, but there is no global wildcard grant.
+
+## Permission meanings
+
+| Permission | Quick API | Function | Storage |
+|---|---|---|---|
+| `read` | List and read records | Not applicable | List metadata and read content |
+| `write` | Create, update, or delete | Not applicable | Upload or delete content |
+| `read_write` | Read plus write | Not applicable | Read plus write |
+| `execute` | Not applicable | Invoke the Function | Not applicable |
+
+Function execution is deliberately separate from database access. An API App with execute permission does not automatically gain direct record access; the Function can only use bindings that were explicitly configured for it.
+
+## Choose the narrowest useful grant
+
+Use this decision order:
+
+1. **Execute one Function** — best when the caller should trigger behavior without seeing records.
+2. **Read one Quick API** — best for dashboards and read-only consumers.
+3. **Read/write one Quick API** — necessary only when the caller must mutate records directly.
+4. **Storage read** — best for a service that retrieves approved assets.
+5. **Storage read/write** — necessary only for an upload or transformation pipeline.
+
+Do not grant write access because it feels faster. Write paths can create records, delete content, consume storage quota, or trigger provider-side effects that are difficult to undo.
+
+## High-risk confirmations
+
+The console asks for confirmation before high-impact grants such as:
+
+- Function execute;
+- Quick API write;
+- storage write;
+- broad access within a resource picker.
+
+These confirmations are not decorative. They create a deliberate pause where you can name the integration, environment, and recovery plan.
+
+## Anonymous access
+
+Anonymous storage behavior is configured per storage config:
+
+| Switch | Effect |
+|---|---|
+| Anonymous read | Public callers may perform read operations |
+| Anonymous write | Public callers may upload or delete; it implies read |
+
+Anonymous requests are rate-limited by source IP and still consume the owning workspace’s API and storage quota. Enable anonymous write only for a public intake path with strict file limits and monitoring.
+
+Quick API anonymous write should also be treated as a high-risk public product decision. Prefer an API App plus a validating Function when possible.
+
+## Authorization failures
+
+A `403` response means the credential was valid but the caller is not allowed to perform the operation. Check:
+
+- the resource belongs to the vanity in the URL;
+- the API App belongs to the same workspace;
+- the grant names the exact resource;
+- the grant permission matches the HTTP operation;
+- the account or resource is not suspended or deleted;
+- the caller is not using an OAuth token against a management-only endpoint.
+
+Do not resolve `403` by broadly increasing grants unless you can explain why the narrower permission is insufficient.
+
+## Rotate and revoke
+
+When an integration changes purpose, owner, source repository, or deployment environment:
+
+1. Create or rotate its secret.
+2. Review all current grants.
+3. Remove grants that no longer match the caller’s job.
+4. Revoke or deactivate the old credential.
+5. Watch usage for unexpected calls from the old identity.
+
+Continue with [API Apps](/integrate/api-apps) for credential lifecycle.
+
+---
+
+## First API
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/getting-started/first-api
+
+Create a demo workspace, model a Quick API, publish a Function, issue a scoped API App credential, and inspect the call.
+
+---
+title: First API
+description: Create a demo workspace, model a Quick API, publish a Function, issue a scoped API App credential, and inspect the call.
+---
+# First API
+
+This guide follows the shortest safe path from an empty workspace to an authenticated public request with evidence. Start with the demo workspace, then replace the demo resources with your own schema.
+
+## 1. Create the demo workspace
+
+Sign in and open the dashboard. Choose **Create demo workspace**.
+
+The action is idempotent. It creates or repairs:
+
+- a `demo-launchpad` Quick API with one sample record;
+- a `demo-hello` Function with a read-only database binding;
+- a **Demo Launchpad** API App with execute-only permission.
+
+When a new secret is generated, copy it immediately:
+
+```text
+<app_id>:<secret>
+```
+
+It is not displayed again. If it is lost, rotate it and use the replacement credential.
+
+## 2. Send the prepared request
+
+Use the API tab to copy the prepared curl command, then replace the placeholder with your one-time credential:
+
+```bash
+curl --request POST 'https://neo-open-server.wangyitu.tech/api/v1/u/<vanity>/functions/demo-hello' \
+  --header 'Authorization: Bearer <app_id>:<secret>' \
+  --header 'Content-Type: application/json' \
+  --data '{"hello":"world"}'
+```
+
+A successful response proves the complete chain:
+
+```text
+API App authentication
+→ Function execute grant
+→ published Function version
+→ sandbox execution
+→ usage evidence
+```
+
+Keep the request ID from the response or Function logs. It is the safest value to share when asking for help.
+
+## 3. Model your own Quick API
+
+Open **Quick APIs** and create a new API. Start with only fields a real caller needs.
+
+A simple task API might use:
+
+| Field | Type | Public access |
+|---|---|---|
+| `title` | text | read and write |
+| `status` | select | read and write |
+| `due_at` | datetime | read and write |
+| `owner_email` | email | read and write |
+
+Use unique fields deliberately and leave anonymous write disabled unless the endpoint is intentionally public. See [Create a Quick API](/build/quick-apis/create).
+
+## 4. Add a Function only if needed
+
+If a plain record endpoint is sufficient, stop. If you need validation, normalization, or a stable response contract, open **Functions**:
+
+1. Create a Function.
+2. Start from the request template.
+3. Bind your Quick API as read-only by default.
+4. Test with representative input.
+5. Validate and publish a version.
+6. Review diagnostics before granting execute permission.
+
+The sandbox budget per public invocation is:
+
+| Budget | Limit |
+|---|---|
+| Wall clock | 10 seconds |
+| Interrupts | 50,000 |
+| Database host calls | 20 |
+| Write calls | 10 |
+| Single host result | 1 MiB |
+| Total host results | 4 MiB |
+| Function response | 1 MiB |
+
+See [Create and Publish a Function](/build/functions/create-and-publish).
+
+## 5. Create a production API App
+
+Do not keep using the demo credential. Open **API Apps** and create one app per integration, such as `production-webhook`, `internal-script`, or `mobile-client`.
+
+Grant exactly what that caller needs:
+
+- read on one Quick API for a read-only client;
+- execute on one Function when the caller should not see records directly;
+- write or read-write only after confirming the operational need;
+- storage access only for the specific storage config it uses.
+
+Copy the one-time credential into your secret manager. See [API Apps](/integrate/api-apps).
+
+## 6. Inspect evidence
+
+After several calls:
+
+- open **Functions → Logs** for duration, phase, database calls, result size, and errors;
+- open **Usage** for request volume, errors, quota risk, and recent evidence;
+- open the Quick API console to confirm records changed as expected;
+- compare request IDs if you report a problem.
+
+If a request fails, start with [Errors](/api/errors), then check grants, quota headers, request body size, and Function diagnostics.
+
+## Definition of done
+
+Your first production-ready API path is complete when:
+
+1. The public schema exposes only intended fields.
+2. Each integration has its own API App.
+3. No secret remains in a note, repository, screenshot, or browser tab.
+4. A successful and failed request both have identifiable evidence.
+5. You know which quota and Function budget a burst would consume first.
+
+---
+
+## Introduction
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/getting-started/introduction
+
+Understand what Neo Open Server provides, which problems it optimizes for, and how the main API objects relate.
+
+---
+title: Introduction
+description: Understand what Neo Open Server provides, which problems it optimizes for, and how the main API objects relate.
+---
+# Introduction
+
+Neo Open Server is a self-hostable API platform for small products and automations. It gives you a console, schema-backed data APIs, request Functions, scoped machine credentials, object storage integration, usage metering, and audit evidence in one Cloudflare Worker deployment.
+
+It is designed for the moment when a prototype needs real operational boundaries: typed public data, least-privilege callers, request evidence, quotas, and a controlled path from draft to published Function.
+
+## What Neo Open Server does
+
+### 1. Turn a schema into a REST API
+
+A **Quick API** owns a field schema and its records. After you define fields and access rules, Neo generates management screens, a public URL namespace, request examples, and an OpenAPI document.
+
+This is suitable for task lists, agent memory, contacts, lightweight catalogs, internal lookup tables, and other structured datasets that do not need a full backend framework.
+
+### 2. Add request logic with Functions
+
+A **Function** is versioned JavaScript executed in a constrained sandbox. It can validate input, shape a response, and access explicitly bound Quick APIs. The runtime records duration, database calls, writes, result size, interrupts, phase, and errors.
+
+Functions are useful for input validation, aggregation, masking selected fields, orchestration over bound data, and stable URL contracts that decouple callers from storage details.
+
+### 3. Give each caller a narrow credential
+
+An **API App** represents one machine integration. Its credential uses this format:
+
+```text
+Authorization: Bearer <app_id>:<secret>
+```
+
+The secret is shown once when it is created or rotated. Access is defined by grants to a specific Quick API, Function, or storage config. There is deliberately no safe “grant everything” shortcut.
+
+### 4. Meter and observe use
+
+Successful public API calls consume workspace request quota. Function invocations also consume host-call and write-call budgets. Raw events, counters, daily rollups, alerts, and recent request evidence help you answer what changed, which app made the call, and whether quota is at risk.
+
+## What it is not
+
+Neo Open Server is not a general-purpose cloud development environment.
+
+- Functions do not receive arbitrary D1 SQL access, environment secrets, npm dependencies, cron scheduling, or unrestricted network access.
+- Quick APIs optimize typed JSON records, not blobs, relational joins, or high-volume streaming.
+- Storage APIs record and proxy objects, but they do not replace provider-side backup, compliance, or lifecycle policies.
+- OAuth Apps integrate third-party users with Neo profile identity; they are not a replacement for API Apps.
+
+## Recommended first path
+
+The fastest path is:
+
+1. Open the dashboard and create the demo workspace.
+2. Copy the one-time API App credential.
+3. Send the prepared request.
+4. Inspect the invocation log and usage evidence.
+5. Create your own Quick API with the minimum public fields.
+6. Add a Function only when request behavior needs validation or transformation.
+7. Issue a new API App for each real integration.
+
+See [First API](/getting-started/first-api) for the complete walkthrough.
+
+## Product vocabulary
+
+| Term | Meaning |
+|---|---|
+| Workspace | The account that owns API resources and subscription entitlements. |
+| Quick API | A schema and record collection exposed through a REST endpoint. |
+| Function | A versioned request handler with explicit bindings and sandbox budgets. |
+| API App | A machine caller with rotatable secrets and resource-specific grants. |
+| Grant | Permission attached to one resource, such as read or execute. |
+| Usage event | Evidence for one billable or observable API operation. |
+| Vanity | The workspace namespace used in public API URLs. |
+
+For deployment topology and process boundaries, continue with [Architecture](/concepts/architecture).
+
+---
+
+## Local Development
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/getting-started/local-development
+
+Set up the Neo Open Server application repository, configure local secrets, migrate D1, and run the required checks.
+
+---
+title: Local Development
+description: Set up the Neo Open Server application repository, configure local secrets, migrate D1, and run the required checks.
+---
+# Local Development
+
+This documentation repository is separate from the product. To run the application locally, clone the application repository and use its Node and Wrangler configuration.
+
+## Prerequisites
+
+- Node.js 22, matching the application repository’s `.nvmrc`.
+- npm 10 or newer.
+- A Cloudflare account with Workers and D1 enabled.
+- Wrangler credentials for the account you are using.
+- A terminal that can reach Cloudflare and your selected storage provider.
+
+If you use `nvm`:
+
+```bash
+nvm use
+```
+
+## 1. Install dependencies
+
+From the application repository root:
+
+```bash
+npm install
+```
+
+The application is a single Cloudflare Worker with a Preact single-page app. Dependencies are intentionally managed at the repository root rather than separately for the Worker and web console.
+
+## 2. Create local secrets
+
+Copy the example environment file:
+
+```bash
+cp .dev.vars.example .dev.vars
+```
+
+At minimum, replace both values:
+
+```dotenv
+JWT_SECRET=use-a-long-unique-local-value
+OAUTH_JWT_SECRET=use-a-separate-long-local-value
+```
+
+Optional local settings include:
+
+| Variable | Purpose |
+|---|---|
+| `APP_URL` | Canonical origin used in email links, such as `http://127.0.0.1:8787`. |
+| `RESEND_API_KEY` | Production transactional email delivery. |
+| `EMAIL_FROM` | Visible sender for verification and password-reset email. |
+
+Never commit `.dev.vars`. Do not reuse production secrets locally.
+
+## 3. Prepare D1
+
+For a first-time environment, create a database:
+
+```bash
+npx wrangler d1 create neo-open-db
+```
+
+Put the returned `database_id` into `wrangler.toml`, then apply migrations:
+
+```bash
+npm run db:migrate
+```
+
+Migrations are append-only in the application repository. Do not edit an applied migration to solve a local schema mismatch; create a new migration or reset an isolated development database deliberately.
+
+## 4. Start the Worker and console
+
+```bash
+npm run dev
+```
+
+Open:
+
+```text
+http://127.0.0.1:8787
+```
+
+The first registered user becomes the platform administrator. For a predictable local environment, register a dedicated test account instead of relying on remembered production credentials.
+
+## 5. Run quality checks
+
+Before sending a change:
+
+```bash
+npm run typecheck
+npm run build
+npm run test:e2e
+```
+
+The end-to-end suite creates an isolated local D1 database, applies all migrations, starts a Worker, and exercises the main product path. Use it as the source of truth for whether console and API behavior still work together.
+
+## 6. Work on documentation separately
+
+In this documentation repository:
+
+```bash
+npm install
+npm run dev
+npm run check
+npm run build
+```
+
+Keep product changes and documentation changes in review together when behavior changes, even though the repositories are separate. Link both pull requests and mention whether the change is user-visible, API-visible, operator-visible, or internal-only.
+
+## Troubleshooting
+
+| Symptom | First check |
+|---|---|
+| Worker starts but API returns 401 | `.dev.vars` exists and the JWT secret is stable between restarts. |
+| Migration command fails | Binding name, database ID, Wrangler login, and migration syntax. |
+| Email link points to the wrong host | `APP_URL` in the local environment. |
+| Frontend loads but data request fails | Browser console, Worker terminal log, and whether D1 migration completed. |
+
+For the deployment pipeline, see [Deployment](/operations/deployment).
+
+---
+
+## API Apps
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/integrate/api-apps
+
+Create machine credentials, issue least-privilege grants, store one-time secrets safely, rotate access, and investigate calls.
+
+---
+title: API Apps
+description: Create machine credentials, issue least-privilege grants, store one-time secrets safely, rotate access, and investigate calls.
+---
+# API Apps
+
+An API App represents one machine integration, such as a production web app, worker, automation script, desktop tool, or backend job. It has its own credential, secret history, grants, burst settings, and usage evidence.
+
+Use one API App per integration and environment. Do not share a production credential between a website, a local script, and a batch job.
+
+## 1. Create the App
+
+Open **API Apps** and create a new App. Give it a name that identifies the caller and environment:
+
+```text
+website-production
+website-staging
+nightly-export
+mobile-api
+internal-agent
+```
+
+Avoid names such as `test`, `new-app`, or `temp`. Names appear in logs and evidence, so they should make attribution obvious during an incident.
+
+## 2. Copy the one-time credential
+
+When a secret is created, the console shows this credential once:
+
+```text
+<app_id>:<secret>
+```
+
+Requests use it as a Bearer token:
+
+```http
+Authorization: Bearer <app_id>:<secret>
+```
+
+The platform stores only a hash. If the secret is lost, rotate it; support cannot recover it.
+
+Store the parts or combined credential in a deployment secret manager. Suggested environment variables are:
+
+```dotenv
+NEO_OPEN_API_APP_ID=...
+NEO_OPEN_API_APP_SECRET=...
+NEO_OPEN_ENDPOINT=https://neo-open-server.wangyitu.tech
+```
+
+Never place the combined credential in Function source, client-side JavaScript, a public repository, a screenshot, a chat message, or an issue.
+
+## 3. Grant one purpose
+
+Grants are resource-specific. Start with one grant that answers a single question:
+
+| Integration purpose | Preferred grant |
+|---|---|
+| Trigger one validated operation | `execute` on one Function |
+| Display records read-only | `read` on one Quick API |
+| Synchronize records | `read_write` on one Quick API |
+| Retrieve approved assets | `read` on one storage config |
+| Upload or transform assets | `write` or `read_write` on one storage config |
+
+There is no global grant-everything action. High-risk write, storage write, and Function execute permissions require confirmation.
+
+See [Authorization](/concepts/authorization) for exact permission semantics.
+
+## 4. Validate before production
+
+Before giving the credential to a production deployment:
+
+1. Call the endpoint with a minimal request.
+2. Confirm a missing credential returns `401`.
+3. Confirm the wrong operation returns `403`.
+4. Confirm a successful response contains the expected shape.
+5. Check usage evidence attributes the call to this App.
+6. Confirm a low-value failure path does not mutate data unexpectedly.
+
+Keep a runbook entry for how to disable or rotate this caller quickly.
+
+## 5. Rotate a secret
+
+Rotate whenever:
+
+- a secret may have been exposed;
+- a caller changes owner or repository;
+- a deployment pipeline is replaced;
+- an employee or contractor with access leaves;
+- a laptop with a local environment is lost;
+- an integration has been inactive long enough that its access should be revalidated.
+
+Rotation procedure:
+
+1. Notify the integration owner before traffic is interrupted.
+2. Create a new secret.
+3. Copy it once into the secret manager.
+4. Deploy or update the caller configuration.
+5. Send one verified request.
+6. Revoke or deactivate the previous secret.
+7. Review recent usage for unexpected old-credential calls.
+
+Do not delete the API App merely to rotate a secret; that removes attribution and grant history.
+
+## 6. Revoke access
+
+For an immediate incident, revoke or deactivate the exposed secret first, then investigate. After the caller is stopped:
+
+- remove no-longer-needed grants;
+- suspend the App if it should not authenticate at all;
+- preserve logs and request IDs;
+- review audit and usage evidence;
+- document which grants need replacement and why.
+
+## 7. Interpret App activity
+
+Usage surfaces can identify the App behind a request. Use that evidence to answer:
+
+- was this expected automated traffic;
+- did a deployment start earlier than intended;
+- is one caller responsible for quota pressure;
+- did a new environment reuse a production credential;
+- did an old secret continue working after rotation;
+- which integration should be throttled or repaired?
+
+If multiple systems share one API App, those questions become difficult. Separate identities make both security and operations easier.
+
+## See also
+
+- [Authentication](/concepts/authentication) — compare API Apps with OAuth and API Tokens.
+- [Call a Quick API](/integrate/call-quick-api) — send a complete authenticated request.
+- [Usage and Quotas](/usage/overview) — inspect caller volume, errors, and budgets.
+
+---
+
+## Call a Function
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/integrate/call-function
+
+Invoke a published Function with an API App, interpret diagnostics, and design retries around mutating requests.
+
+---
+title: Call a Function
+description: Invoke a published Function with an API App, interpret diagnostics, and design retries around mutating requests.
+---
+# Call a Function
+
+A published Function is invoked through the workspace vanity namespace. The caller needs an API App with `execute` permission for that exact Function.
+
+## Endpoint
+
+```text
+/api/v1/u/<vanity>/functions/<function-slug>
+```
+
+A Function may support a subset of HTTP methods configured by its owner. The generated API page shows the exact contract for the active version.
+
+## Authentication
+
+Use an API App credential:
+
+```http
+Authorization: Bearer <app_id>:<secret>
+```
+
+The API App needs `execute` on this Function. It does not need direct access to any Quick API bound behind the Function.
+
+## Example request
+
+```bash
+curl --request POST 'https://neo-open-server.wangyitu.tech/api/v1/u/demo/functions/create-order' \
+  --header 'Authorization: Bearer <app_id>:<secret>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "title": "First order",
+    "amount": 1200
+  }'
+```
+
+For GET or other bodyless methods, omit the JSON body unless the Function contract explicitly documents one.
+
+## Response
+
+A Function controls its JSON response body and successful status. Read its OpenAPI contract or generated example for:
+
+- success shape;
+- validation errors;
+- not-found behavior;
+- business status codes;
+- pagination fields;
+- response size expectations.
+
+The platform adds a request ID and may add quota headers. Preserve both when logging the call.
+
+## Retry policy
+
+| Function type | Retry after `429` or `503` | Retry after timeout or `5xx` |
+|---|---|---|
+| Read-only | Yes, with bounded backoff and jitter | Yes, with bounded backoff |
+| Mutating | Only if documented | Do not retry until checking idempotency and evidence |
+
+If the Function accepts an idempotency key or client request ID, send it consistently. If it does not, do not assume one is generated for you.
+
+## Handle validation failures
+
+For `422`:
+
+1. Compare field names and types to the active contract.
+2. Remove extra fields if the Function rejects them.
+3. Correct the body.
+4. Retry once.
+5. Report the error code and request ID if the message is unclear.
+
+Repeatedly retrying a validation error cannot succeed and may consume burst budget.
+
+## Log the right evidence
+
+In the caller, record:
+
+- environment;
+- method and route template;
+- status;
+- error code;
+- request ID;
+- attempt number;
+- duration;
+- retry decision.
+
+Do not log credentials or the Authorization header. Avoid logging complete payloads when they may contain personal data.
+
+## See also
+
+- [Create and Publish a Function](/build/functions/create-and-publish)
+- [Function API](/api/function)
+- [Function Diagnostics](/build/functions/diagnostics)
+
+---
+
+## Call a Quick API
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/integrate/call-quick-api
+
+Send authenticated requests to a Quick API, inspect response and quota behavior, and debug common client failures.
+
+---
+title: Call a Quick API
+description: Send authenticated requests to a Quick API, inspect response and quota behavior, and debug common client failures.
+---
+# Call a Quick API
+
+A Quick API exposes schema-backed records under a workspace vanity. This page shows the request shape with curl; the console can generate a current example for your exact resource and credential grants.
+
+## Endpoint
+
+List or create records:
+
+```text
+GET  /api/v1/u/<vanity>/databases/<source-slug>/items
+POST /api/v1/u/<vanity>/databases/<source-slug>/items
+```
+
+Operate on one record:
+
+```text
+GET    /api/v1/u/<vanity>/databases/<source-slug>/items/<item-id>
+PATCH  /api/v1/u/<vanity>/databases/<source-slug>/items/<item-id>
+PUT    /api/v1/u/<vanity>/databases/<source-slug>/items/<item-id>
+DELETE /api/v1/u/<vanity>/databases/<source-slug>/items/<item-id>
+```
+
+Replace:
+
+- `<vanity>` with the workspace namespace;
+- `<source-slug>` with the Quick API slug;
+- `<item-id>` with the record ID;
+- the host with your deployment origin.
+
+## Authentication
+
+Use an API App credential:
+
+```http
+Authorization: Bearer <app_id>:<secret>
+```
+
+For reads, the App needs `read` or `read_write` on this Quick API. For writes, it needs `write` or `read_write`.
+
+## List records
+
+```bash
+curl 'https://neo-open-server.wangyitu.tech/api/v1/u/demo/databases/tasks/items?page=1&pageSize=20' \
+  --header 'Authorization: Bearer <app_id>:<secret>'
+```
+
+Check the generated API tab for the currently supported filtering, sorting, and field-selection parameters. Avoid copying an unsupported query parameter from an older integration.
+
+## Create a record
+
+```bash
+curl --request POST 'https://neo-open-server.wangyitu.tech/api/v1/u/demo/databases/tasks/items' \
+  --header 'Authorization: Bearer <app_id>:<secret>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "title": "Review API contract",
+    "status": "todo",
+    "due_at": "2026-09-01T12:00:00Z"
+  }'
+```
+
+A `201` response usually contains the created record. A `422` response means the schema rejected the body; inspect the error details instead of retrying the same payload.
+
+## Update a record
+
+```bash
+curl --request PATCH 'https://neo-open-server.wangyitu.tech/api/v1/u/demo/databases/tasks/items/<item-id>' \
+  --header 'Authorization: Bearer <app_id>:<secret>' \
+  --header 'Content-Type: application/json' \
+  --data '{"status":"done"}'
+```
+
+Use the generated OpenAPI document to determine whether PATCH and PUT differ for the current schema implementation.
+
+## Delete a record
+
+```bash
+curl --request DELETE 'https://neo-open-server.wangyitu.tech/api/v1/u/demo/databases/tasks/items/<item-id>' \
+  --header 'Authorization: Bearer <app_id>:<secret>'
+```
+
+Treat delete as a caller-visible destructive operation. Prefer a Function with validation when many clients are allowed to delete data.
+
+## Response envelope
+
+Successful list responses include data and pagination metadata. Record responses follow the current schema and public field access configuration. Error responses use a stable envelope:
+
+```json
+{
+  "error": "Human-readable failure",
+  "code": "request_failed",
+  "message": "Human-readable failure"
+}
+```
+
+Some validation failures also include a `details` field.
+
+## Quota headers
+
+Successful and platform quota responses can expose quota metadata. Preserve response headers when reporting throttling. If a response includes `Retry-After`, honor it rather than immediately retrying.
+
+Monthly request quota belongs to the workspace. Function calls may also consume host-call and write-call budgets.
+
+## Client checklist
+
+Before deploying a client:
+
+- [ ] Base URL is configurable by environment.
+- [ ] Credential is loaded from a secret manager.
+- [ ] Request body is UTF-8 JSON.
+- [ ] Timeouts are shorter than the user-facing budget.
+- [ ] `429` and `Retry-After` are handled.
+- [ ] `401` triggers a controlled stop, not an unbounded retry loop.
+- [ ] Record IDs and error details are logged safely.
+- [ ] Authorization headers are never logged.
+
+## Debugging
+
+| Result | Likely area |
+|---|---|
+| `401` | Credential missing, malformed, rotated, revoked, or wrong credential family |
+| `403` | Caller authenticated, but lacks the needed resource grant |
+| `404` | Wrong vanity, slug, record ID, or resource belongs to another workspace |
+| `405` | Method is not allowed for this endpoint |
+| `422` | Body does not satisfy the schema |
+| `429` | Workspace quota, App burst limit, or platform throttle |
+| `5xx` | Platform or provider failure; preserve request ID |
+
+For error structure and escalation guidance, see [Errors](/api/errors).
+
+---
+
+## CodeVault Sync
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/integrate/codevault
+
+Use revocable API Tokens and the full-set vault sync endpoints to synchronize CodeVault snippets safely.
+
+---
+title: CodeVault Sync
+description: Use revocable API Tokens and the full-set vault sync endpoints to synchronize CodeVault snippets safely.
+---
+# CodeVault Sync
+
+CodeVault synchronization uses a personal API Token and a full-set sync protocol. It is designed for the CodeVault desktop client rather than general machine access to workspace API products.
+
+## 1. Create an API Token
+
+Open **API Tokens** and choose:
+
+- a recognizable device or client name;
+- `read` for pull-only access;
+- `read_write` for synchronization.
+
+The token begins with `vault_` and is shown only once. Store it in the client’s secure credential storage. The server stores only a SHA-256 hash.
+
+Use a separate token per device or client. Revoking one device should not invalidate every other device.
+
+## 2. Authenticate
+
+```http
+Authorization: Bearer <vault_token>
+```
+
+A read-only token may fetch snippets but cannot submit synchronization. A read-write token can fetch and bulk-sync snippets.
+
+## 3. Fetch the full set
+
+```bash
+curl 'https://neo-open-server.wangyitu.tech/api/v1/vault/snippets' \
+  --header 'Authorization: Bearer <vault_token>'
+```
+
+The response contains every active snippet for the user. Deleted snippets are not returned by the normal full set; tombstones are represented during sync through the `deletedAt` field where applicable.
+
+## 4. Submit a full sync
+
+```bash
+curl --request POST 'https://neo-open-server.wangyitu.tech/api/v1/vault/snippets/bulk' \
+  --header 'Authorization: Bearer <vault_token>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "snippets": [
+      {
+        "id": "6f6d2f2a-5e84-4a52-b62e-5d59db9dbff0",
+        "title": "Neo request helper",
+        "type": "snippet",
+        "language": "javascript",
+        "content": "export function hello() { return \"world\"; }",
+        "notes": "",
+        "tags": "[\"api\",\"helper\"]",
+        "createdAt": "2026-08-27T00:00:00Z",
+        "updatedAt": "2026-08-27T00:00:00Z",
+        "deletedAt": null
+      }
+    ]
+  }'
+```
+
+The endpoint expects the client’s full set. Existing records omitted from a non-empty full set are soft deleted. The server upserts records by ID and resolves conflicts using the larger `updatedAt` value: last write wins.
+
+## 5. Understand deletion
+
+Deletion can happen two ways:
+
+- the submitted full set omits an ID that exists server-side;
+- the submitted record carries a non-null `deletedAt` tombstone.
+
+Both result in soft deletion. The server preserves a deleted record marker rather than immediately destroying content.
+
+## 6. Avoid accidental data loss
+
+Because this is full-set sync:
+
+- do not construct a partial array when you intend to update one record;
+- do not run two offline clients with unrelated local sets;
+- reconcile timestamps before overwriting older local edits;
+- keep a local backup before first use;
+- do not use the same token for experiments and a primary device;
+- stop sync and inspect evidence if counts change unexpectedly.
+
+## 7. Revoke access
+
+In **API Tokens**, revoke the token assigned to the lost or retired device. Password reset can also invalidate dependent long-lived tokens as part of the platform’s account-security behavior.
+
+Create a new token for the same device only after confirming its local state and backup policy.
+
+## Token safety
+
+- Do not commit tokens.
+- Do not paste tokens into issues or screenshots.
+- Do not share one token between devices.
+- Revoke tokens for retired machines, former owners, or compromised environments.
+- Prefer read-only tokens for display-only tools.
+
+For endpoint details, see [CodeVault API](/api/codevault).
+
+---
+
+## OAuth 2.0 Integration
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/integrate/oauth
+
+Register an OAuth App, implement Authorization Code with S256 PKCE, exchange tokens, call profile endpoints, and revoke access.
+
+---
+title: OAuth 2.0 Integration
+description: Register an OAuth App, implement Authorization Code with S256 PKCE, exchange tokens, call profile endpoints, and revoke access.
+---
+# OAuth 2.0 Integration
+
+Neo Open Server can act as an OAuth 2.0 authorization server for profile-scoped sign-in. OAuth is for third-party applications acting for a signed-in user; public machine integrations should use API Apps instead.
+
+## 1. Register an OAuth App
+
+In the console, open **OAuth Apps** and provide:
+
+- application name;
+- exact redirect URI.
+
+The redirect URI must use HTTPS, except `localhost` and `127.0.0.1` may use HTTP during local development. It may not contain credentials or a URL fragment.
+
+The console returns a client ID and client secret. The secret is shown once and stored only as a hash.
+
+## 2. Build the authorization URL
+
+```text
+/oauth/authorize
+  ?client_id=<client_id>
+  &redirect_uri=<redirect_uri>
+  &response_type=code
+  &scope=profile
+  &state=<random-state>
+  &code_challenge=<base64url-sha256(verifier)>
+  &code_challenge_method=S256
+```
+
+Requirements:
+
+- `response_type` must be `code`.
+- `scope` must be `profile`.
+- `state` must be a secure random value.
+- PKCE must use S256.
+- `code_verifier` stays server-side or client-side according to your application architecture; do not send it in the authorization URL.
+
+## 3. Generate PKCE values
+
+```js
+function base64url(bytes) {
+  return btoa(String.fromBytes(bytes))
+    .replaceAll('+', '-')
+    .replaceAll('/', '_')
+    .replaceAll('=', '');
+}
+
+const verifier = base64url(crypto.getRandomValues(new Uint8Array(32)));
+const challenge = base64url(
+  new Uint8Array(
+    await crypto.subtle.digest(
+      'SHA-256',
+      new TextEncoder().encode(verifier)
+    )
+  )
+);
+```
+
+Store the verifier and state with the user’s login transaction. Reject a callback whose state is unknown, expired, or already used.
+
+## 4. Complete consent
+
+The user signs into Neo and approves the application. Neo redirects to your redirect URI with:
+
+```text
+?code=<authorization-code>&state=<state>
+```
+
+Authorization codes are one-time and expire quickly. Validate `state` before requesting a token.
+
+## 5. Exchange the code
+
+```bash
+curl --request POST 'https://neo-open-server.wangyitu.tech/api/oauth/token' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "grant_type": "authorization_code",
+    "code": "<authorization-code>",
+    "client_id": "<client_id>",
+    "client_secret": "<client_secret>",
+    "redirect_uri": "<redirect_uri>",
+    "code_verifier": "<pkce-verifier>"
+  }'
+```
+
+A successful response includes:
+
+```json
+{
+  "access_token": "...",
+  "token_type": "Bearer",
+  "user_id": "...",
+  "scope": "profile",
+  "expires_in": 3600
+}
+```
+
+Access tokens are short-lived and scoped to profile identity. OAuth tokens must not be used as management API credentials.
+
+## 6. Read the user profile
+
+```bash
+curl 'https://neo-open-server.wangyitu.tech/api/oauth/userinfo' \
+  --header 'Authorization: Bearer <oauth-access-token>'
+```
+
+The response includes the user’s stable subject ID, email, name, personal workspace vanity, and personal account ID.
+
+Do not use email alone as the permanent identity key; store the `sub` and treat email as display/contact metadata.
+
+## 7. Introspect a token
+
+Your confidential backend may inspect a token:
+
+```bash
+curl --request POST 'https://neo-open-server.wangyitu.tech/api/oauth/introspect' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "token": "<oauth-access-token>",
+    "client_id": "<client_id>",
+    "client_secret": "<client_secret>"
+  }'
+```
+
+An inactive token returns `{ "active": false }`.
+
+## 8. Revoke a token
+
+```bash
+curl --request POST 'https://neo-open-server.wangyitu.tech/api/oauth/revoke' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "token": "<oauth-access-token>",
+    "client_id": "<client_id>",
+    "client_secret": "<client_secret>"
+  }'
+```
+
+Revocation requires your client credentials. Unknown and expired tokens still return success, as expected for idempotent revocation.
+
+## Security checklist
+
+- [ ] Redirect URI is exact and HTTPS in production.
+- [ ] State is random, single-use, and bound to a browser session.
+- [ ] PKCE verifier is not leaked to logs.
+- [ ] Client secret is stored server-side.
+- [ ] Token is not sent to a browser local-storage dependency unless the threat model justifies it.
+- [ ] Logout or account deletion revokes or removes stored tokens.
+- [ ] Profile display uses name/email, while identity joins use `sub`.
+- [ ] OAuth errors never fall back to an unauthenticated session.
+
+For endpoint details, see [OAuth API](/api/oauth).
+
+---
+
+## Configuration
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/operations/configuration
+
+Manage Cloudflare bindings, runtime variables, production secrets, alert delivery, and provider credentials safely.
+
+---
+title: Configuration
+description: Manage Cloudflare bindings, runtime variables, production secrets, alert delivery, and provider credentials safely.
+---
+# Configuration
+
+Neo Open Server separates declarative Cloudflare bindings, non-secret runtime variables, and operator-managed secrets. Keep that separation intact so local development can run without production credentials and CI never needs a deployment token.
+
+## Runtime bindings
+
+The Worker is configured with:
+
+| Binding | Purpose |
+|---|---|
+| `DB` | Cloudflare D1 database |
+| `ASSETS` | Built Preact static assets |
+| Hourly cron trigger | Usage rollups, cleanup, alert evaluation, and maintenance |
+
+Do not point a production deployment at an ephemeral local database. The D1 `database_id` is environment-specific and should be changed only through a reviewed configuration change.
+
+## Non-secret variables
+
+| Variable | Purpose |
+|---|---|
+| `ENVIRONMENT` | Deployment environment label |
+| `APP_URL` | Public application origin |
+| `APP_NAME` | Optional display name |
+| `RELEASE_COMMIT` | Release metadata set by the release process |
+| `RELEASE_CHANNEL` | Release channel set by the release process |
+
+Release metadata should be supplied by the deployment script rather than edited manually. This preserves the relationship between the running Worker and the Git commit selected during rollback.
+
+## Required secrets
+
+| Secret | Purpose |
+|---|---|
+| `JWT_SECRET` | Console session signing and encryption of server-side credentials |
+| `OAUTH_JWT_SECRET` | OAuth access-token signing |
+
+Set them locally in `.dev.vars`; never commit that file. Set production values with:
+
+```bash
+npx wrangler secret put JWT_SECRET
+npx wrangler secret put OAUTH_JWT_SECRET
+```
+
+Use long, random values generated by a secret manager. The two secrets must be different so an OAuth token is not interchangeable with a console-session key.
+
+## Optional email secrets
+
+| Secret | Purpose |
+|---|---|
+| `RESEND_API_KEY` | Transactional email delivery |
+| `EMAIL_FROM` | Verified sender identity |
+
+If email is not configured, functionality that depends on outbound delivery should fail visibly or fall back to the documented development behavior. Do not use a production mailbox or personal API key for shared environments.
+
+## Rotate secrets deliberately
+
+Rotating `JWT_SECRET` has multiple consequences:
+
+- existing console JWTs can no longer be verified;
+- encrypted storage-provider credentials cannot be decrypted with only the new key;
+- encrypted usage-alert webhook URLs cannot be decrypted with only the new key.
+
+Plan a re-encryption or credential re-entry step before rotating. Rotating `OAUTH_JWT_SECRET` invalidates unexpired OAuth access tokens; clients must repeat Authorization Code flow. Revocation and introspection records remain authoritative.
+
+## Storage and alert credentials
+
+Storage provider keys and usage alert webhook URLs are entered through the console. Neo encrypts sensitive values before storing them in D1 and masks credentials in responses. Operators should still:
+
+- grant provider credentials least privilege;
+- use one credential per environment;
+- rotate exposed credentials immediately;
+- avoid screenshots that include masked metadata plus plaintext values elsewhere;
+- document ownership and rotation expectations outside the repository.
+
+## Local configuration
+
+Use the application repository’s `.dev.vars.example` as the starting point. Keep local provider credentials isolated to development workspaces. Do not copy production `.dev.vars` into a laptop, CI runner, or documentation repository.
+
+## Configuration checklist
+
+- [ ] `.dev.vars` is untracked and excluded from screenshots.
+- [ ] Production secrets are different across environments.
+- [ ] `JWT_SECRET` and `OAUTH_JWT_SECRET` are distinct.
+- [ ] A rotation plan exists for each secret.
+- [ ] Provider credentials are scoped to the target bucket, cloud, or repository.
+- [ ] Alert webhook receivers require their own authentication.
+- [ ] Release metadata comes from the release pipeline.
+
+Continue with [Migrations](/operations/migrations) and [Security](/operations/security).
+
+---
+
+## Deployment
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/operations/deployment
+
+Understand application quality gates, Cloudflare Git deployment, D1 migration boundaries, production verification, and docs-site deployment.
+
+---
+title: Deployment
+description: Understand application quality gates, Cloudflare Git deployment, D1 migration boundaries, production verification, and docs-site deployment.
+---
+# Deployment
+
+The application and documentation site are deployed independently. This prevents a documentation edit from rolling the Worker and allows documentation to be restored without touching D1 or API traffic.
+
+## Application repository
+
+The production application is a Cloudflare Worker with D1 and static assets. Cloudflare Git Integration owns the production deployment. GitHub Actions is a quality gate, not a deployment pipeline, and does not hold a production deployment token.
+
+## Quality gate
+
+Application checks include:
+
+```bash
+npm ci
+npm run typecheck
+npm run build
+npm run test:unit
+npm run test:e2e
+```
+
+A failed quality gate should stop promotion or human review. It does not run remote D1 migrations or deploy production.
+
+## Production verification
+
+The application repository defines a production verification command:
+
+```bash
+./scripts/cloudflare-verify.sh
+```
+
+Verification installs dependencies and exercises type checking, production frontend build, unit tests, and end-to-end tests. It intentionally contains no deployment token.
+
+## Production release
+
+Cloudflare’s production release command runs:
+
+```bash
+./scripts/cloudflare-release.sh
+```
+
+The release script:
+
+1. applies remote D1 migrations;
+2. deploys the Worker with release metadata;
+3. calls the production health endpoint;
+4. fails on a non-2xx response.
+
+The health endpoint reports only safe metadata such as status, current time, release commit, and release channel.
+
+## D1 migration rules
+
+- Worker rollback does not roll back D1 migrations.
+- Migrations are append-only after release.
+- Review each migration for data ownership, row counts, lock time, and default behavior.
+- Never automatically roll back a destructive migration.
+- Preserve the Function kill switch and rollout controls as faster product-level mitigations.
+
+Before a release with schema changes, record:
+
+- migration IDs;
+- expected duration;
+- rollback or forward-repair decision;
+- data backup evidence;
+- verification query;
+- owner who approved the data change.
+
+## Post-release verification
+
+After deployment:
+
+```bash
+curl --fail --silent --show-error https://neo-open-server.wangyitu.tech/api/health
+```
+
+Then verify:
+
+- the console loads and sign-in works;
+- a Quick API list request succeeds;
+- a Function call succeeds;
+- storage read or doctor behavior is healthy;
+- usage does not show a rising error band;
+- the reported release commit is expected.
+
+## Rollback boundary
+
+A Worker rollback is appropriate when the previous Worker version is known-good and compatible with the applied schema. It is not a database rollback. Review the application repository’s rollback runbook, affected request IDs, deployment versions, and migrations applied after the candidate version.
+
+Prefer a forward fix or feature kill switch when:
+
+- a destructive migration already ran;
+- the failure is quota exhaustion;
+- an upstream storage provider is unavailable;
+- the previous Worker expects an older schema.
+
+## Documentation site
+
+This repository builds with VitePress:
+
+```bash
+npm run check
+npm run build
+```
+
+GitHub Pages deploys the `main` branch with GitHub Actions:
+
+| Setting | Value |
+|---|---|
+| Pages source | GitHub Actions |
+| Workflow | `.github/workflows/pages.yml` |
+| Build command | `npm run build` |
+| Artifact path | `docs/.vitepress/dist` |
+| Public base path | `/neo-open-server-docs/` |
+
+After deployment, verify:
+
+- the home page loads;
+- local search returns a result;
+- sidebar links resolve;
+- a page title and description render in link previews;
+- the sitemap uses the GitHub Pages project URL.
+
+## Release coordination
+
+When application behavior changes:
+
+1. Open or link the application pull request.
+2. Open the documentation pull request that describes the new behavior.
+3. Mark whether the change is user-visible, API-visible, operator-visible, or internal.
+4. Confirm examples use the current endpoint and error shape.
+5. Build both repositories before merge.
+6. Merge documentation before or with the application release.
+
+This process keeps repositories independent without allowing public behavior and public explanation to drift apart.
+
+---
+
+## D1 Migrations
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/operations/migrations
+
+Apply Cloudflare D1 migrations safely with append-only files, review gates, production backups, and post-release queries.
+
+---
+title: D1 Migrations
+description: Apply Cloudflare D1 migrations safely with append-only files, review gates, production backups, and post-release queries.
+---
+# D1 Migrations
+
+Neo Open Server stores identity, product resources, usage accounting, OAuth state, and storage metadata in Cloudflare D1. Database migrations are release-critical operations: Worker rollback does not undo a D1 schema change.
+
+## Migration model
+
+Migrations live in the application repository under `migrations/` and use ascending names:
+
+```text
+0001_baseline.sql
+0002_storage_config_slugs.sql
+0003_storage_file_insights.sql
+...
+```
+
+Rules:
+
+- migrations are append-only after release;
+- never edit or reorder a migration that production has recorded;
+- add a new migration instead of changing history;
+- keep one logical schema change per migration where practical;
+- avoid depending on an unapplied later migration.
+
+Cloudflare records applied migration IDs in D1. Local and remote state can differ, so always inspect the target environment before applying changes.
+
+## Local migration flow
+
+For local development:
+
+```bash
+npm run db:migrate
+```
+
+This applies migrations to the local D1 database configured in Wrangler. If the local database is disposable, recreating it and applying all migrations from the beginning is often safer than hand-editing SQLite state.
+
+## Remote migration flow
+
+Production migrations are normally applied by the application repository’s release script:
+
+```bash
+./scripts/cloudflare-release.sh
+```
+
+The script applies remote migrations, deploys the Worker with release metadata, and checks the production health endpoint. GitHub Actions is a quality gate and must not run remote migrations or hold a deployment token.
+
+A manual `npm run db:migrate:remote` command exists for recovery, but it should not replace the reviewed release process. If used during an incident, record who ran it, when, from which commit, and what the post-condition check returned.
+
+## Review a migration before release
+
+For every schema change, record:
+
+- migration ID and purpose;
+- tables and indexes touched;
+- approximate row counts;
+- expected lock or scan duration;
+- whether existing rows receive defaults or require a backfill;
+- whether data is renamed, transformed, or destroyed;
+- rollback or forward-repair plan;
+- verification query and expected result;
+- approver.
+
+Prefer additive changes:
+
+- add nullable columns first;
+- deploy compatible code before making a column required;
+- backfill in bounded batches;
+- create indexes with provider guidance;
+- preserve old and new paths during rollout;
+- remove obsolete columns only after a later, reviewed cleanup.
+
+## Verify after applying
+
+After migration and deployment:
+
+```bash
+curl --fail --silent --show-error \
+  https://neo-open-server.wangyitu.tech/api/health
+```
+
+Then run environment-appropriate checks:
+
+- console sign-in and workspace switching;
+- one Quick API schema and list request;
+- one Function invocation;
+- storage list or doctor check;
+- usage snapshot and alert preferences;
+- relevant application end-to-end tests;
+- the migration’s targeted verification query.
+
+Do not treat a successful migration command alone as release verification.
+
+## Incident handling
+
+If a migration fails partway:
+
+1. stop repeat attempts;
+2. preserve the Cloudflare command output;
+3. inspect D1 migration state and affected table definitions;
+4. determine whether the transaction completed;
+5. choose a forward-fix or reviewed repair;
+6. re-run the release check only after the target state is understood.
+
+Never automatically roll back a destructive migration. Restore data only with an owner-approved backup plan.
+
+## Release checklist
+
+- [ ] Migration file is new and append-only.
+- [ ] Production row counts and data ownership were reviewed.
+- [ ] Old and new application versions are compatible where possible.
+- [ ] Backfill and cleanup are separated from the structural change.
+- [ ] Rollback decision is documented.
+- [ ] Backup or recovery evidence exists.
+- [ ] Targeted verification query has a documented expected result.
+- [ ] Release owner is named.
+
+Continue with [Rollback](/operations/rollback).
+
+---
+
+## Rollback
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/operations/rollback
+
+Separate Worker rollback from D1 schema repair, select a compatible deployment, verify recovery, and preserve incident evidence.
+
+---
+title: Rollback
+description: Separate Worker rollback from D1 schema repair, select a compatible deployment, verify recovery, and preserve incident evidence.
+---
+# Rollback
+
+Rollback is an incident action, not a routine release step. Neo Open Server has two independently reversible layers: Worker code and D1 schema. Selecting an older Worker does not undo database migrations, and an incompatible combination can turn one incident into two.
+
+## Decision model
+
+| Trigger | Prefer |
+|---|---|
+| Bad Worker code, compatible schema | Roll back the Worker |
+| Git-integrated bad commit with time to rebuild | Revert the commit and release forward |
+| Destructive migration already ran | Stop, preserve evidence, use reviewed recovery |
+| Quota exhaustion | Plan adjustment or traffic mitigation |
+| Storage provider outage | Back off; check provider status |
+| Function defect | Suspend/kill switch or forward fix |
+| Previous Worker expects older schema | Forward-fix compatible code |
+
+Prefer the fastest action that restores service without corrupting state. A feature kill switch or Function suspension may be safer than a full Worker rollback.
+
+## Establish impact first
+
+Collect:
+
+- incident window and timezone;
+- affected workspace and API App labels;
+- request IDs;
+- status codes and error rates;
+- active Function versions;
+- release commit and channel;
+- migrations applied during or after the release;
+- whether failures are reads, writes, or both;
+- whether an upstream provider was degraded.
+
+Do not choose a target version until you know which migrations it must tolerate.
+
+## List candidate Worker versions
+
+```bash
+npx wrangler deployments list --name neo-open-server
+```
+
+Record the version ID, deployment time, release commit, health state, and migration IDs applied after that version. The candidate must be compatible with the current D1 schema and current provider configuration.
+
+## Roll back through Cloudflare
+
+Use Cloudflare Dashboard → Workers & Pages → `neo-open-server` → Deployments, select the known-good version, and choose rollback. For the guarded helper in the application repository:
+
+```bash
+ROLLBACK_REASON="Health check failing after release abc123" \
+ROLLBACK_CONFIRM=ROLLBACK \
+ACK_D1_NOT_ROLLED_BACK=1 \
+./scripts/cloudflare-rollback.sh <worker-version-id>
+```
+
+The environment variables intentionally force the operator to acknowledge that D1 will not roll back. Do not run a Worker rollback and a database repair concurrently.
+
+For a Git-integrated emergency, reverting the commit and allowing Cloudflare to deploy it preserves release metadata better than selecting an older deployment.
+
+## Verify the rollback
+
+```bash
+curl --fail --silent --show-error \
+  https://neo-open-server.wangyitu.tech/api/health
+```
+
+Then verify:
+
+- the reported release commit is the selected target;
+- sign-in and workspace switching work;
+- a Quick API schema/list request succeeds;
+- a representative Function call succeeds;
+- storage list/content or doctor succeeds;
+- error rate and latency recover;
+- quota and rate-limit responses are expected;
+- no follow-up migration is running.
+
+Keep monitoring after the first successful request. A rollback can restore one route while an unrelated schema or provider issue remains.
+
+## Make a D1 decision
+
+- **Additive migration:** leave it in place if the previous Worker ignores the new objects.
+- **Backfill migration:** stop the backfill, inspect partial rows, and choose forward repair or reviewed SQL.
+- **Destructive migration:** stop automatic repair, snapshot current state, and restore only with an approved backup plan.
+- **Constraint or index failure:** forward migration is usually safer if live rows now depend on the guarantee.
+
+Document the decision and evidence even when the decision is “do not change D1.”
+
+## Post-incident actions
+
+1. Restore normal deployment controls.
+2. Remove temporary kill switches after verification.
+3. Link request IDs and deployment version to the incident report.
+4. Add a regression check that reproduces the failure condition.
+5. Review whether monitoring or health verification should detect it earlier.
+6. Publish a concise external status or changelog entry if users were affected.
+
+For deployment controls and health checks, see [Deployment](/operations/deployment). For schema review, see [Migrations](/operations/migrations).
+
+---
+
+## Security Operations
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/operations/security
+
+Operate credential rotation, least-privilege grants, audit evidence, OAuth boundaries, storage safety, and incident response.
+
+---
+title: Security Operations
+description: Operate credential rotation, least-privilege grants, audit evidence, OAuth boundaries, storage safety, and incident response.
+---
+# Security Operations
+
+Security in Neo Open Server is based on narrow credentials, encrypted storage, explicit authorization, rate limiting, and auditable evidence. Operators should preserve those boundaries rather than create broad shared credentials for convenience.
+
+## Credential inventory
+
+| Credential | Used by | Storage and lifetime |
+|---|---|---|
+| Console JWT | Browser session | Signed with `JWT_SECRET`, expires after 24 hours |
+| API App credential | Machine client | Secret shown once, only hash stored, rotatable |
+| OAuth client secret | OAuth client | Hash stored, constant-time verification |
+| OAuth access token | Third-party app | Signed with `OAUTH_JWT_SECRET`, expires in one hour, revocable |
+| CodeVault API token | Desktop sync client | `vault_` token shown once, hash stored, revocable |
+| Storage provider key | Neo Worker | Encrypted with AES-GCM for provider calls |
+
+Never share a console token with an integration. Use an API App for Quick API, Function, and Storage calls; use OAuth only for the profile scope; use a CodeVault token only for snippet sync.
+
+## Grant least privilege
+
+Review each API App for:
+
+- one integration owner and purpose;
+- only the required Quick API, Storage, or Function grants;
+- read-only access unless a write is necessary;
+- execute permission only on verified Functions;
+- burst limit appropriate to the caller;
+- rotation and revocation date;
+- whether traffic still appears in usage evidence.
+
+Avoid a shared “integration” app. Separate credentials make blast radius, throttling, and retirement clearer.
+
+## Validate OAuth clients
+
+OAuth supports only Authorization Code Flow with mandatory `state` and S256 PKCE. Redirect URIs must use HTTPS, except `localhost` and `127.0.0.1` development origins.
+
+Before registering a client, verify:
+
+- the redirect URI belongs to the applicant;
+- the client can store a confidential secret securely;
+- the client implements PKCE correctly;
+- only the `profile` scope is requested;
+- the application has a named owner.
+
+OAuth clients are personal-account scoped in the current phase. Do not attach them to team workspaces or use `/userinfo` tokens as general workspace API credentials.
+
+## Protect storage
+
+Storage providers remain personal resources in the current phase. For every configuration:
+
+- use one least-privilege provider credential;
+- prefer private buckets and controlled API access;
+- keep anonymous write disabled unless the endpoint is intentionally public;
+- run Storage Doctor before granting an API App access;
+- review public URL overrides for HTTPS and correct scope;
+- avoid GitHub storage for private or secret-bearing files;
+- rotate exposed provider credentials immediately.
+
+GitHub secret protection is not bypassed. Files rejected for detected credentials must not be renamed or encoded merely to evade the check.
+
+## Secrets and encryption
+
+Production secrets belong in Cloudflare Workers secret storage, not Git, CI variables, or documentation. `.dev.vars` is for local use only.
+
+Changing `JWT_SECRET` also affects encrypted storage credentials and alert webhook URLs; plan re-encryption or re-entry. Changing `OAUTH_JWT_SECRET` invalidates unexpired OAuth access tokens. Record both rotation procedures before an emergency.
+
+## Monitor evidence
+
+Use audit logs, usage events, storage events, and Function diagnostics to correlate:
+
+- actor and API App label;
+- action and route template;
+- request ID;
+- status and error code;
+- IP and user agent where applicable;
+- timing;
+- associated resource ID.
+
+Keep log excerpts minimal. Redact credentials, customer records, complete Authorization headers, and private object URLs.
+
+## Incident response checklist
+
+- [ ] Revoke or rotate the exposed credential.
+- [ ] Preserve request IDs, incident window, and audit evidence.
+- [ ] Disable the affected API App, OAuth client, Function, or anonymous route.
+- [ ] Determine whether writes could have partially completed.
+- [ ] Review provider and D1 state before repair.
+- [ ] Notify affected users where required.
+- [ ] Add a regression or detection check.
+- [ ] Record an owner-approved remediation and follow-up.
+
+For deployment and rollback boundaries, see [Deployment](/operations/deployment) and [Rollback](/operations/rollback).
+
+---
+
+## Object Storage
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/storage/overview
+
+Configure bring-your-own storage providers, understand metadata and quotas, run Storage Doctor, and manage files safely.
+
+---
+title: Object Storage
+description: Configure bring-your-own storage providers, understand metadata and quotas, run Storage Doctor, and manage files safely.
+---
+# Object Storage
+
+Neo Open Server connects a workspace to an external object storage provider. D1 stores configuration metadata, encrypted provider credentials, file records, events, and share metadata; the provider stores object bytes.
+
+## Supported provider families
+
+| Family | Examples | Notes |
+|---|---|---|
+| S3-compatible | AWS S3, Cloudflare R2, Tencent COS, Alibaba OSS | Uses SigV4-compatible direct upload behavior |
+| Cloudinary | Cloudinary | Uses the configured Cloudinary API |
+| GitHub repository | GitHub | Stores files through the Contents API and can proxy approved reads |
+
+Provider configuration is workspace-scoped. Do not configure a shared production bucket without also reviewing bucket-level access, retention, and backup policy.
+
+## Configuration principles
+
+For every storage config, record:
+
+- owner and environment;
+- provider and region or endpoint;
+- bucket, repository, base path, or folder;
+- public URL behavior;
+- whether anonymous read is enabled;
+- whether anonymous write is enabled;
+- expiration defaults;
+- expected upload size and content types;
+- backup and deletion policy.
+
+Credentials entered in the console are encrypted before storage and are not displayed again. Reports and doctor output intentionally omit credential values.
+
+## File records and events
+
+Every upload creates file metadata, including content type, size, provider, source, actor, and audit events. Subsequent download, delete, restore, review, share, or expiration operations add evidence.
+
+The public storage API exposes:
+
+```text
+GET    /api/v1/u/<vanity>/storage/<slug>/files
+POST   /api/v1/u/<vanity>/storage/<slug>/files
+GET    /api/v1/u/<vanity>/storage/<slug>/files/<id>
+DELETE /api/v1/u/<vanity>/storage/<slug>/files/<id>
+GET    /api/v1/u/<vanity>/storage/<slug>/files/<id>/content
+```
+
+Access still depends on the API App’s resource-specific grant. Anonymous behavior, when enabled, is separately controlled by the storage config and subject to IP rate limits.
+
+## Quota effects
+
+Successful public storage requests consume the workspace API request quota. File bytes count toward storage quota. API App burst limits and anonymous IP limits can reject traffic before monthly quota is consumed.
+
+When designing a public upload endpoint, define:
+
+- maximum file size;
+- accepted content types;
+- per-caller burst behavior;
+- daily or monthly volume expectation;
+- what happens when quota is exhausted;
+- who receives quota alerts;
+- how abuse is reviewed.
+
+## Run Storage Doctor
+
+Use **Run doctor** to validate a configuration before granting access. The doctor:
+
+1. verifies provider authentication and configuration;
+2. uploads a tiny PNG probe;
+3. checks that the resulting public URL returns the exact bytes;
+4. removes the probe;
+5. reports actionable diagnostics.
+
+Treat doctor output as an operational health signal. A configuration that can upload but cannot serve the expected public URL may still break clients.
+
+## Shares and expiration
+
+Files can have expiration and download-limit settings. Signed share links store only a token hash, can expire, can have a download count limit, and can be revoked. Use them for controlled delivery rather than making an entire storage config publicly writable.
+
+When a share behaves unexpectedly, check:
+
+- whether the link was revoked;
+- whether it expired;
+- whether its download limit was reached;
+- whether the file itself expired or was deleted;
+- whether a private GitHub repository requires server-side proxying.
+
+## Safe operations checklist
+
+- [ ] Provider credentials are scoped to the intended bucket or repository.
+- [ ] Anonymous write is disabled unless the product explicitly requires it.
+- [ ] Upload size and content type are constrained.
+- [ ] Doctor passes from the production deployment environment.
+- [ ] Quota alerts are configured and tested.
+- [ ] Deleted or expired content has a documented recovery expectation.
+- [ ] No credential, signed URL, or customer file appears in screenshots.
+
+For caller permissions, see [Authorization](/concepts/authorization). For quota monitoring, see [Usage and Quotas](/usage/overview).
+
+---
+
+## Cloudinary Storage
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/storage/providers/cloudinary
+
+Connect a Cloudinary account for managed image upload, delivery, and cleanup through Neo storage APIs.
+
+---
+title: Cloudinary Storage
+description: Connect a Cloudinary account for managed image upload, delivery, and cleanup through Neo storage APIs.
+---
+# Cloudinary Storage
+
+Cloudinary is useful when upload delivery, format negotiation, transformations, or Cloudinary’s media management are more important than operating your own bucket. Neo authenticates with a Cloudinary API key and secret, uploads through Cloudinary’s auto-upload endpoint, and stores the returned public ID and delivery URL as file metadata.
+
+## When to choose it
+
+Choose Cloudinary when your files are primarily images or media and you want:
+
+- Cloudinary-hosted public delivery URLs;
+- automatic upload handling;
+- Cloudinary-side transformations and asset management;
+- a configuration without a separate bucket, region, or endpoint.
+
+Choose S3-compatible storage when you need direct control over object keys, retention, bucket policy, or a private delivery layer.
+
+## Configure the connection
+
+Open **Storage**, create a configuration, and choose Cloudinary.
+
+| Field | Guidance |
+|---|---|
+| Name | Human-readable label |
+| Slug | Stable identifier used in the public storage URL |
+| Cloud name | Exact Cloudinary cloud name |
+| API key | Cloudinary API key |
+| API secret | Cloudinary API secret |
+| Public URL override | Optional alternate public base URL |
+| Anonymous access | Whether unauthenticated reads are allowed |
+| Anonymous write | Whether unauthenticated uploads and deletes are allowed |
+
+Cloudinary uses the API key in the **Access key** field. Neo verifies the credentials by listing one image resource. A `401` indicates an invalid key or secret; a `404` usually indicates the cloud name is incorrect.
+
+## How uploads work
+
+Neo submits the original file to Cloudinary’s `/auto/upload` endpoint. For each successful upload, Neo records:
+
+- Cloudinary `public_id` as the storage key;
+- the returned secure URL as the default public URL;
+- file name, content type, and size;
+- checksum and audit metadata in Neo.
+
+If **Public URL override** is set, Neo constructs the public URL from that base plus the Cloudinary public ID. Use this only when you understand how your custom domain maps Cloudinary public IDs; otherwise keep it empty and use the secure URL returned by Cloudinary.
+
+Anonymous switches apply to Neo’s storage product API. They do not change permissions inside Cloudinary. The Cloudinary credential itself always remains server-side.
+
+## Deletion and cleanup
+
+Neo asks Cloudinary to destroy the object when a file is permanently deleted. Soft deletion hides and protects the Neo record, but it does not remove the Cloudinary asset. Cloudinary may report that the asset is already absent; Neo treats that result as successful cleanup for an idempotent delete.
+
+Storage Doctor also creates and destroys a tiny PNG probe. Its public URL check confirms that the probe is readable through the returned URL before cleanup.
+
+## Security checklist
+
+- [ ] The API key is restricted to the intended Cloudinary environment where possible.
+- [ ] Anonymous write remains disabled unless intentionally public.
+- [ ] The public URL override uses HTTPS.
+- [ ] Doctor passes before granting a storage API App permission.
+- [ ] The API secret is rotated if it may have been exposed.
+
+For exact routes and authorization rules, see [Storage API](/api/storage). For the shared storage model, see [Object Storage](/storage/overview).
+
+---
+
+## GitHub Storage
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/storage/providers/github
+
+Use a GitHub repository as storage for small public assets with branch creation, URL templates, and secret-scan protection.
+
+---
+title: GitHub Storage
+description: Use a GitHub repository as storage for small public assets with branch creation, URL templates, and secret-scan protection.
+---
+# GitHub Storage
+
+GitHub storage stores files as commits in a repository. It is intended for small public assets — documentation images, diagrams, site media, and other version-controlled files — rather than large binaries or private user uploads.
+
+## When to choose it
+
+Choose GitHub when you want:
+
+- every object to have Git history;
+- a public repository as the source of truth;
+- CDN-backed public URLs through GitHub Pages, jsDelivr, or Statically;
+- simple distribution for documentation and marketing assets.
+
+Do not use it for private user files, large media, frequently overwritten objects, or data with compliance requirements. Use S3-compatible storage or Cloudinary instead.
+
+## Configure the connection
+
+Open **Storage**, create a configuration, and choose GitHub.
+
+| Field | Guidance |
+|---|---|
+| Name | Human-readable label |
+| Slug | Stable identifier used in the public storage URL |
+| Owner | GitHub user or organization |
+| Repository | Target repository name |
+| Branch | Upload branch; created from the default branch if missing |
+| Base path | Optional repository prefix |
+| Token | Fine-grained GitHub token stored as the secret |
+| URL template | Public URL pattern |
+| Public URL override | Optional custom public base URL |
+| Anonymous access | Whether unauthenticated Neo reads are allowed |
+| Anonymous write | Whether unauthenticated Neo writes are allowed |
+
+During provisioning, Neo verifies repository access. If the repository does not exist and the token has permission, Neo creates a public repository and initializes it. If the configured branch does not exist, Neo creates it from the repository’s default branch. Review these behaviors carefully before granting an organization token.
+
+## URL templates
+
+| Template | Result |
+|---|---|
+| `raw.githubusercontent.com` | Raw GitHub object URL |
+| `github.com/raw` | GitHub `/raw` redirect URL |
+| GitHub Pages | `<owner>.github.io/<repo>/<key>` |
+| jsDelivr | `cdn.jsdelivr.net/gh/<owner>/<repo>@<branch>/<key>` |
+| Statically | `cdn.statically.io/gh/...` |
+
+GitHub Pages may require the project to be configured for Pages and may lag immediately after a commit. CDN templates may also cache temporarily. **Public URL override** takes precedence when you need a custom domain or another delivery layer.
+
+## Content and security boundaries
+
+GitHub storage is for public assets. GitHub secret protection is not bypassed. If GitHub rejects an upload because it detects a credential, Neo returns a validation failure and the file is not published.
+
+The token should only have access to the intended repository and should permit repository contents, branch creation, and repository creation only when those provisioning behaviors are intentional. Prefer one token per Neo configuration so it can be revoked without affecting other automation.
+
+## Doctor and maintenance
+
+Storage Doctor checks:
+
+1. repository and branch access;
+2. probe upload through the GitHub Contents API;
+3. public readability and exact bytes at the generated URL;
+4. probe deletion through a subsequent commit.
+
+If public URL checking fails while provider access succeeds, verify branch publication, Pages configuration, CDN cache behavior, and the selected URL template.
+
+## Checklist
+
+- [ ] Files are suitable for a public repository.
+- [ ] The token has the narrowest viable repository permissions.
+- [ ] Automatic repository creation is intentional.
+- [ ] The branch and base path isolate Neo uploads.
+- [ ] The selected URL template is publicly reachable.
+- [ ] Anonymous write remains disabled unless intentionally public.
+
+For shared permissions and quotas, see [Object Storage](/storage/overview). For API routes, see [Storage API](/api/storage).
+
+---
+
+## S3-Compatible Storage
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/storage/providers/s3-compatible
+
+Configure AWS S3, Cloudflare R2, Tencent COS, Alibaba OSS, or another S3-compatible bucket for uploads.
+
+---
+title: S3-Compatible Storage
+description: Configure AWS S3, Cloudflare R2, Tencent COS, Alibaba OSS, or another S3-compatible bucket for uploads.
+---
+# S3-Compatible Storage
+
+S3-compatible storage is the default choice for durable object storage. Neo Open Server speaks the S3 AWS Signature Version 4 protocol directly and supports any provider with a compatible HTTPS endpoint, including AWS S3, Cloudflare R2, Tencent COS, and Alibaba OSS.
+
+## When to choose it
+
+Choose S3-compatible storage when you need:
+
+- a dedicated bucket and key namespace;
+- direct control over retention, lifecycle, and region;
+- a public bucket, CDN, or custom domain in front of objects;
+- predictable provider-side object APIs.
+
+Use a different provider if you primarily rely on Cloudinary transformations or want Git history for small public assets.
+
+## Configure the connection
+
+Open **Storage**, create a configuration, and choose the S3 provider.
+
+| Field | Guidance |
+|---|---|
+| Name | Human-readable label shown in the console |
+| Slug | Stable identifier used in the public storage URL |
+| Endpoint | Provider HTTPS endpoint, without the bucket path |
+| Region | Provider region; commonly `auto` for R2 |
+| Bucket | Exact bucket name |
+| Access key | Machine credential with the minimum object permissions |
+| Secret key | Secret corresponding to the access key |
+| Base path | Optional prefix such as `neo/uploads` |
+| Public URL override | Optional public base URL or CDN domain |
+| Anonymous access | Whether unauthenticated reads are allowed |
+| Anonymous write | Whether unauthenticated uploads and deletes are allowed |
+
+If **Endpoint** is empty, Neo derives the standard AWS endpoint from **Region**. For R2 and other S3-compatible providers, provide the endpoint shown by the provider. The bucket is appended as a path during signing; do not paste a full object URL into the endpoint field.
+
+## Prepare provider permissions
+
+The credential needs permission to:
+
+- list a small number of objects for connectivity checks;
+- upload new objects;
+- read or delete objects used by Neo’s cleanup and doctor operations.
+
+Follow the provider’s least-privilege model. Avoid account-wide administrative keys. If the bucket is not public, the storage API can still record metadata, but direct public URL reads and the public URL doctor check will fail unless you provide a public URL override backed by an authorized delivery layer.
+
+## Public URL behavior
+
+By default, Neo constructs:
+
+```text
+<endpoint>/<bucket>/<object-key>
+```
+
+If **Public URL override** is set, Neo constructs:
+
+```text
+<public-url-override>/<object-key>
+```
+
+Use the override when objects are delivered through a custom domain, CDN, or a bucket website endpoint whose public URL differs from the signing endpoint.
+
+## Validate with Storage Doctor
+
+After saving, run **Storage Doctor**. It performs four checks:
+
+1. verifies provider credentials and bucket access;
+2. uploads a tiny PNG probe;
+3. fetches the public URL and verifies exact byte equality;
+4. deletes the probe.
+
+A successful credential check followed by a failed public URL check usually means the bucket is private or the public URL override is wrong. The report includes latency and safe failure messages, but never includes credential values.
+
+## Security checklist
+
+- [ ] The access key cannot administer the account or other buckets.
+- [ ] Anonymous write remains disabled unless the endpoint is intentionally public.
+- [ ] The public URL override uses HTTPS.
+- [ ] Provider lifecycle rules match your data-retention policy.
+- [ ] Doctor passes all checks before an API App receives storage permission.
+- [ ] The credential is replaced if it may have been exposed.
+
+For route and permission details, see [Storage API](/api/storage). For provider comparisons, see [Object Storage](/storage/overview).
+
+---
+
+## Usage Alerts
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/usage/alerts
+
+Configure warning and critical quota thresholds, email delivery, encrypted webhooks, and safe alert verification.
+
+---
+title: Usage Alerts
+description: Configure warning and critical quota thresholds, email delivery, encrypted webhooks, and safe alert verification.
+---
+# Usage Alerts
+
+Usage alerts notify workspace owners before quota exhaustion becomes an outage. Alerts evaluate workspace consumption, not the traffic of one API App, so a quiet integration can still trigger an alert when the workspace as a whole crosses a threshold.
+
+## Alert model
+
+| Concept | Behavior |
+|---|---|
+| Warning threshold | Default `80%` of monthly request quota |
+| Critical threshold | Default `90%` of monthly request quota |
+| Evaluation | Hourly backend evaluation |
+| Deduplication | One notification per level per billing period |
+| Email | Optional owner email delivery |
+| Webhook | Optional encrypted HTTPS webhook delivery |
+
+A level is determined by rounding usage percentage up and comparing it with the configured threshold. Crossing warning does not repeat the same warning every hour; the next expected notification is critical.
+
+## Configure thresholds
+
+Workspace owners and admins can open **Usage → Alerts** and set:
+
+- warning percentage;
+- critical percentage;
+- owner email notification;
+- HTTPS webhook notification.
+
+Use thresholds that leave enough time to act. If traffic arrives in a short burst, even a 50% warning may be appropriate. If traffic is steady across a month, 80% and 90% can provide enough lead time.
+
+## Configure a webhook
+
+The webhook URL must:
+
+- use HTTPS;
+- be publicly reachable;
+- not target localhost, private network, link-local, numeric-address, or internal DNS names;
+- not include a fragment.
+
+After the URL is saved, Neo encrypts it at rest and never displays the full value again. Record it in your secret manager or webhook platform; do not store it in documentation.
+
+Neo does not use a webhook URL to bypass provider authentication. The receiving service should require its own signed token or other authorization mechanism and should validate the request body.
+
+## Verify alerting safely
+
+Use a non-production workspace when possible:
+
+1. Set warning below current usage.
+2. Set critical above current usage.
+3. Wait for the hourly evaluation or use a controlled maintenance run.
+4. Confirm exactly one warning is recorded.
+5. Raise critical below current usage.
+6. Confirm exactly one critical is recorded.
+7. Inspect email and webhook delivery status.
+8. Restore the intended thresholds.
+
+If you must test in production, use a temporary threshold and restore it immediately. Do not generate unnecessary billable traffic merely to trigger an alert.
+
+## Interpret notification history
+
+Alert history records:
+
+- level;
+- usage and quota;
+- usage percentage;
+- email delivery status;
+- webhook delivery status;
+- attempt count;
+- safe error information.
+
+`failed` delivery means Neo attempted the notification but the receiver did not accept it. Check endpoint availability, authentication, request size restrictions, and response status. `skipped` means that delivery channel was disabled for the workspace.
+
+## Operational response
+
+When a warning arrives:
+
+- identify the API App and routes driving usage;
+- distinguish expected growth from retries or polling;
+- page large collections more conservatively;
+- move batch traffic to a dedicated API App;
+- reduce Function database calls;
+- review whether anonymous access is still necessary;
+- decide whether a plan change is warranted before critical.
+
+When a critical alert arrives, treat quota exhaustion as an imminent customer-facing risk. Prepare a quota adjustment or plan change with approval evidence rather than silently repeating manual credits.
+
+## See also
+
+- [Usage and Quotas](/usage/overview)
+- [Deployment](/operations/deployment)
+- [Errors](/api/errors)
+
+---
+
+## Usage and Quotas
+
+URL: https://pages.wangyitu.tech/neo-open-server-docs/usage/overview
+
+Understand workspace request quota, Function budgets, storage accounting, counters, events, rollups, alerts, and request evidence.
+
+---
+title: Usage and Quotas
+description: Understand workspace request quota, Function budgets, storage accounting, counters, events, rollups, alerts, and request evidence.
+---
+# Usage and Quotas
+
+Usage belongs to the workspace. This prevents a caller from multiplying monthly entitlement by creating several API Apps, and it gives owners one place to interpret request volume, errors, Function budgets, and storage consumption.
+
+## Accounting layers
+
+| Layer | Purpose |
+|---|---|
+| Raw usage event | Evidence for one observable API operation |
+| Usage counter | Current-period quota decision state |
+| Daily rollup | Long-lived reporting and trend analysis |
+| Adjustment | Reviewed operator change such as a manual credit or correction |
+
+Raw events are evidence, not the only quota source. Counters make current-period enforcement practical, rollups support reporting, and adjustments preserve an auditable history of human changes.
+
+## What is metered
+
+Public API traffic can consume several dimensions:
+
+| Dimension | Applies to |
+|---|---|
+| API requests | Successful public Quick API, Function, and Storage calls |
+| Database host calls | Function reads through bound Quick APIs |
+| Write calls | Function mutations through bound Quick APIs |
+| Storage bytes | Files stored through workspace storage configs |
+| Burst traffic | Short-window API App or anonymous IP behavior |
+
+Authentication failure, authorization failure, malformed JSON, resource-not-found, method-not-allowed, sandbox busy, and certain platform initialization failures are not intended to consume billable request quota. They can still be rate-limited and logged.
+
+## Function budgets
+
+Function invocations combine:
+
+- workspace request quota;
+- Function call allowance;
+- host-call allowance;
+- write-call allowance;
+- API App burst limit;
+- sandbox concurrency;
+- per-invocation wall timeout;
+- interrupt count;
+- result-size limits.
+
+A request that is cheap for the caller may still be expensive for the platform if it performs many reads or returns a large host result. Use diagnostics to optimize the first constraint that actually fails.
+
+## Usage dashboard
+
+Open **Usage** to inspect:
+
+- current period quota and consumption;
+- request and error trends;
+- success rate and latency;
+- traffic by API App, route, and day;
+- Function call budgets;
+- storage consumption;
+- projection risk;
+- recent request evidence.
+
+Recent evidence can correlate request ID, caller, route, method, status, duration, and resource. Use request IDs when reporting a failure; they are safer and more useful than a screenshot of a response body.
+
+## Quota responses
+
+When a workspace quota is exhausted, the platform returns `429` and may include quota headers. If `Retry-After` is present, clients should wait before retrying.
+
+Function business logic can also return `429`; that response is not necessarily a platform quota failure and may not include platform quota headers. Check the error code and response context before changing a plan.
+
+## Alerts
+
+Workspace owners and admins can configure warning and critical thresholds. Defaults are:
+
+| Level | Default threshold |
+|---|---|
+| Warning | 80% of quota |
+| Critical | 90% of quota |
+
+Backend evaluation runs hourly and deduplicates repeated notifications at the same level within a billing period. Owners can enable email and an encrypted HTTPS webhook. After a webhook URL is saved, it is not displayed again.
+
+Test alerting before relying on it:
+
+1. Set a threshold below current usage in a non-production workspace.
+2. Run a documented maintenance or test request if safe.
+3. Confirm one notification per level.
+4. Fix the delivery endpoint.
+5. Restore production thresholds.
+
+## Reduce quota pressure
+
+- return summaries instead of complete collections;
+- use pagination;
+- cache stable lookups outside Neo;
+- avoid polling where webhooks are sufficient;
+- isolate batch jobs with their own API App;
+- reduce Function host calls per request;
+- remove unnecessary grants so abandoned integrations are visible;
+- review anonymous storage access regularly.
+
+## Operator adjustments
+
+Manual quota adjustments should be reviewed, scoped to one period, and connected to evidence. After an adjustment:
+
+- preserve the reason and approval record;
+- confirm counters reconcile;
+- check rollup and recent activity;
+- monitor whether the underlying traffic pattern recurs;
+- create a product follow-up if a plan boundary is wrong.
+
+For error interpretation, continue with [Errors](/api/errors).
+
+---
+

@@ -1,0 +1,53 @@
+# Neo Open Server Documentation
+
+> https://pages.wangyitu.tech/neo-open-server-docs — task-oriented product documentation for Neo Open Server, an edge-native API platform on Cloudflare Workers.
+
+The site covers Quick APIs, sandboxed Functions, scoped API Apps, OAuth, CodeVault sync, multi-provider storage, usage quotas, and production operations.
+
+## Pages
+
+- [Neo Open Server Documentation](https://pages.wangyitu.tech/neo-open-server-docs/): Learn how to model data, publish Functions, secure API Apps, and operate Neo Open Server on Cloudflare Workers.
+- [Changelog](https://pages.wangyitu.tech/neo-open-server-docs/about/changelog): Follow documented Neo Open Server product releases, documentation launches, and behavior changes that affect users.
+- [API Authentication](https://pages.wangyitu.tech/neo-open-server-docs/api/authentication): Choose API App, OAuth, CodeVault token, or console credentials and send Neo public endpoints the correct Authorization header.
+- [CodeVault API Reference](https://pages.wangyitu.tech/neo-open-server-docs/api/codevault): Use personal vault tokens to fetch all CodeVault snippets and submit a full-set bulk synchronization safely.
+- [Errors](https://pages.wangyitu.tech/neo-open-server-docs/api/errors): Interpret Neo Open Server HTTP status codes, stable error envelopes, Function failures, quota throttles, and safe support evidence.
+- [Function API Reference](https://pages.wangyitu.tech/neo-open-server-docs/api/function): Invoke published Neo Functions through workspace-scoped URLs with method restrictions and explicit execute grants.
+- [OAuth API Reference](https://pages.wangyitu.tech/neo-open-server-docs/api/oauth): Implement Neo Authorization Code Flow with state, S256 PKCE, token exchange, userinfo, revocation, and introspection.
+- [Quick API Reference](https://pages.wangyitu.tech/neo-open-server-docs/api/quick-api): Call public Quick API schema, list, filter, create, read, update, and delete endpoints with API App credentials.
+- [Storage API Reference](https://pages.wangyitu.tech/neo-open-server-docs/api/storage): List, upload, inspect, download, and delete files through workspace-scoped Storage APIs with explicit read and write grants.
+- [Function Quick API Bindings](https://pages.wangyitu.tech/neo-open-server-docs/build/functions/bindings): Configure explicit Function-to-Quick-API access, choose read-only or read-write scope, and manage schema drift safely.
+- [Create and Publish a Function](https://pages.wangyitu.tech/neo-open-server-docs/build/functions/create-and-publish): Build a sandboxed request Function, bind a Quick API safely, test and publish a version, and diagnose public invocations.
+- [Function Diagnostics](https://pages.wangyitu.tech/neo-open-server-docs/build/functions/diagnostics): Read invocation logs, isolate timeout and quota causes, collect safe evidence, and decide when to retry a Function request.
+- [Create a Quick API](https://pages.wangyitu.tech/neo-open-server-docs/build/quick-apis/create): Define a Quick API schema, configure fields and uniqueness, manage records, and publish a safe public REST endpoint.
+- [Quick API OpenAPI](https://pages.wangyitu.tech/neo-open-server-docs/build/quick-apis/openapi): Preview, export, and compare OpenAPI 3.1 contracts generated from your Quick API schema.
+- [Manage Quick API Records](https://pages.wangyitu.tech/neo-open-server-docs/build/quick-apis/records): Browse, search, filter, import, export, and safely mutate records in a Quick API workbench.
+- [Accounts and Workspaces](https://pages.wangyitu.tech/neo-open-server-docs/concepts/accounts-and-workspaces): Learn how users, personal workspaces, team workspaces, roles, memberships, and resource ownership work together.
+- [Architecture](https://pages.wangyitu.tech/neo-open-server-docs/concepts/architecture): Understand Neo Open Server’s Cloudflare Worker, Preact console, D1 storage, public API namespaces, and background processing.
+- [Authentication](https://pages.wangyitu.tech/neo-open-server-docs/concepts/authentication): Choose the correct Neo Open Server credential for console sessions, public API calls, OAuth integration, and CodeVault sync.
+- [Authorization](https://pages.wangyitu.tech/neo-open-server-docs/concepts/authorization): Understand resource-specific grants, read/write/execute permissions, anonymous storage access, and least-privilege policy.
+- [First API](https://pages.wangyitu.tech/neo-open-server-docs/getting-started/first-api): Create a demo workspace, model a Quick API, publish a Function, issue a scoped API App credential, and inspect the call.
+- [Introduction](https://pages.wangyitu.tech/neo-open-server-docs/getting-started/introduction): Understand what Neo Open Server provides, which problems it optimizes for, and how the main API objects relate.
+- [Local Development](https://pages.wangyitu.tech/neo-open-server-docs/getting-started/local-development): Set up the Neo Open Server application repository, configure local secrets, migrate D1, and run the required checks.
+- [API Apps](https://pages.wangyitu.tech/neo-open-server-docs/integrate/api-apps): Create machine credentials, issue least-privilege grants, store one-time secrets safely, rotate access, and investigate calls.
+- [Call a Function](https://pages.wangyitu.tech/neo-open-server-docs/integrate/call-function): Invoke a published Function with an API App, interpret diagnostics, and design retries around mutating requests.
+- [Call a Quick API](https://pages.wangyitu.tech/neo-open-server-docs/integrate/call-quick-api): Send authenticated requests to a Quick API, inspect response and quota behavior, and debug common client failures.
+- [CodeVault Sync](https://pages.wangyitu.tech/neo-open-server-docs/integrate/codevault): Use revocable API Tokens and the full-set vault sync endpoints to synchronize CodeVault snippets safely.
+- [OAuth 2.0 Integration](https://pages.wangyitu.tech/neo-open-server-docs/integrate/oauth): Register an OAuth App, implement Authorization Code with S256 PKCE, exchange tokens, call profile endpoints, and revoke access.
+- [Configuration](https://pages.wangyitu.tech/neo-open-server-docs/operations/configuration): Manage Cloudflare bindings, runtime variables, production secrets, alert delivery, and provider credentials safely.
+- [Deployment](https://pages.wangyitu.tech/neo-open-server-docs/operations/deployment): Understand application quality gates, Cloudflare Git deployment, D1 migration boundaries, production verification, and docs-site deployment.
+- [D1 Migrations](https://pages.wangyitu.tech/neo-open-server-docs/operations/migrations): Apply Cloudflare D1 migrations safely with append-only files, review gates, production backups, and post-release queries.
+- [Rollback](https://pages.wangyitu.tech/neo-open-server-docs/operations/rollback): Separate Worker rollback from D1 schema repair, select a compatible deployment, verify recovery, and preserve incident evidence.
+- [Security Operations](https://pages.wangyitu.tech/neo-open-server-docs/operations/security): Operate credential rotation, least-privilege grants, audit evidence, OAuth boundaries, storage safety, and incident response.
+- [Object Storage](https://pages.wangyitu.tech/neo-open-server-docs/storage/overview): Configure bring-your-own storage providers, understand metadata and quotas, run Storage Doctor, and manage files safely.
+- [Cloudinary Storage](https://pages.wangyitu.tech/neo-open-server-docs/storage/providers/cloudinary): Connect a Cloudinary account for managed image upload, delivery, and cleanup through Neo storage APIs.
+- [GitHub Storage](https://pages.wangyitu.tech/neo-open-server-docs/storage/providers/github): Use a GitHub repository as storage for small public assets with branch creation, URL templates, and secret-scan protection.
+- [S3-Compatible Storage](https://pages.wangyitu.tech/neo-open-server-docs/storage/providers/s3-compatible): Configure AWS S3, Cloudflare R2, Tencent COS, Alibaba OSS, or another S3-compatible bucket for uploads.
+- [Usage Alerts](https://pages.wangyitu.tech/neo-open-server-docs/usage/alerts): Configure warning and critical quota thresholds, email delivery, encrypted webhooks, and safe alert verification.
+- [Usage and Quotas](https://pages.wangyitu.tech/neo-open-server-docs/usage/overview): Understand workspace request quota, Function budgets, storage accounting, counters, events, rollups, alerts, and request evidence.
+
+## Policy
+
+- Public documentation describes stable user-visible behavior.
+- Credentials and customer data are never included in examples.
+- Internal implementation plans and engineering reviews are not published here.
+
