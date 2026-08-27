@@ -105,13 +105,15 @@ npm run check
 npm run build
 ```
 
-Recommended Cloudflare Pages configuration:
+GitHub Pages deploys the `main` branch with GitHub Actions:
 
 | Setting | Value |
 |---|---|
-| Production branch | `main` |
+| Pages source | GitHub Actions |
+| Workflow | `.github/workflows/pages.yml` |
 | Build command | `npm run build` |
-| Output directory | `docs/.vitepress/dist` |
+| Artifact path | `docs/.vitepress/dist` |
+| Public base path | `/neo-open-server-docs/` |
 
 After deployment, verify:
 
@@ -119,7 +121,7 @@ After deployment, verify:
 - local search returns a result;
 - sidebar links resolve;
 - a page title and description render in link previews;
-- the sitemap uses the intended documentation hostname.
+- the sitemap uses the GitHub Pages project URL.
 
 ## Release coordination
 

@@ -4,14 +4,14 @@ export default defineConfig({
   lang: 'en-US',
   title: 'Neo Open Server',
   description: 'Build, secure, and operate production-ready APIs on Cloudflare Workers.',
-  base: '/',
+  base: '/neo-open-server-docs/',
   cleanUrls: true,
   lastUpdated: true,
   sitemap: {
-    hostname: 'https://docs.neo-open-server.wangyitu.tech'
+    hostname: 'https://pekaboo.github.io'
   },
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/neo-open-server-docs/favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#101828' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'Neo Open Server Documentation' }],
@@ -20,10 +20,10 @@ export default defineConfig({
       property: 'og:description',
       content: 'Task-oriented guides and reference documentation for Quick APIs, Functions, storage, OAuth, and operations.'
     }],
-    ['meta', { property: 'og:image', content: 'https://docs.neo-open-server.wangyitu.tech/og.png' }],
-    ['meta', { property: 'og:url', content: 'https://docs.neo-open-server.wangyitu.tech/' }],
+    ['meta', { property: 'og:image', content: 'https://pekaboo.github.io/neo-open-server-docs/og.png' }],
+    ['meta', { property: 'og:url', content: 'https://pekaboo.github.io/neo-open-server-docs/' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: 'https://docs.neo-open-server.wangyitu.tech/og.png' }]
+    ['meta', { name: 'twitter:image', content: 'https://pekaboo.github.io/neo-open-server-docs/og.png' }]
   ],
   themeConfig: {
     nav: [

@@ -4,11 +4,28 @@ import process from 'node:process';
 
 const root = process.cwd();
 const sitemapPath = path.join(root, 'docs/.vitepress/dist/sitemap.xml');
-const excludedPrefix = '<loc>https://docs.neo-open-server.wangyitu.tech/404</loc>';
+const host = 'https://pekaboo.github.io';
+const basePath = '/neo-open-server-docs';
 const original = await readFile(sitemapPath, 'utf8');
 const entries = original.split('<url>');
 const declaration = entries.shift() ?? '';
-const kept = entries.filter((entry) => !entry.startsWith(excludedPrefix));
+
+function projectUrl(entry) {
+  const match = entry.match(/^<loc>(.*?)<\/loc>/);
+  if (!match) return entry;
+  const pagePath = match[1].startsWith(host) ? match[1].slice(host.length) || '/' : match[1];
+  const normalized = pagePath === '/' ? '/' : pagePath.startsWith('/') ? pagePath : `/${pagePath}`;
+  return `${host}${basePath}${normalized === '/' ? '/' : normalized}`;
+}
+
+const transformed = entries.map((entry) => {
+  const match = entry.match(/^<loc>(.*?)<\/loc>/);
+  return match ? entry.replace(match[0], `<loc>${projectUrl(entry)}</loc>`) : entry;
+});
+const kept = transformed.filter((entry) => {
+  const match = entry.match(/^<loc>(.*?)<\/loc>/);
+  return match?.[1] !== `${host}${basePath}/404`;
+});
 const updated = kept.length ? `${declaration}<url>${kept.join('<url>')}` : declaration;
 await writeFile(sitemapPath, updated, 'utf8');
 console.log(`Postprocessed sitemap: ${kept.length} URLs (${entries.length - kept.length} excluded).`);

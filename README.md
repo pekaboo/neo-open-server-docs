@@ -5,7 +5,7 @@ This repository contains the public documentation site for [Neo Open Server](htt
 Production documentation is expected at:
 
 ```text
-https://docs.neo-open-server.wangyitu.tech
+https://pekaboo.github.io/neo-open-server-docs
 ```
 
 ## Stack
@@ -14,7 +14,7 @@ https://docs.neo-open-server.wangyitu.tech
 - Local search
 - Clean URLs and generated sitemap
 - Custom light/dark theme
-- Static deployment to Cloudflare Pages
+- Deployment to GitHub Pages with GitHub Actions
 - Generated `robots.txt`, `llms.txt`, and `llms-full.txt`
 
 ## Requirements
@@ -98,21 +98,19 @@ npm run check
 npm run build
 ```
 
-GitHub Actions runs `npm ci`, a critical dependency audit, and `npm run build` on `main`, pull requests, and manual dispatch. CI is a quality gate only; deployment is owned by Cloudflare Git Integration and does not require a deployment secret in GitHub.
+GitHub Actions runs `npm ci`, a critical dependency audit, and `npm run build` on `main`, pull requests, and manual dispatch. The `ci.yml` workflow is a quality gate; `pages.yml` owns documentation deployment through the GitHub Pages OpenID Connect identity.
 
-## Cloudflare Pages setup
+## GitHub Pages deployment
 
-Recommended production configuration:
+GitHub Actions deploys `main` with `.github/workflows/pages.yml`.
 
-| Setting | Value |
-|---|---|
-| Production branch | `main` |
-| Build command | `npm run build` |
-| Build output directory | `docs/.vitepress/dist` |
-| Root directory | repository root |
-| Node version | `.nvmrc` / Node 22 |
+- Build command: `npm run build`
+- Artifact path: `docs/.vitepress/dist`
+- Pages source: **GitHub Actions**
+- Site path: `/neo-open-server-docs/`
+- Node version: `.nvmrc` / Node 22
 
-No Cloudflare deployment token should be stored in GitHub Actions for this repository. If Pages previews are enabled, use the same build command and output directory.
+No Cloudflare or GitHub deployment token is stored in repository secrets. GitHub Pages uses the workflow’s OpenID Connect identity.
 
 After deployment, verify:
 
