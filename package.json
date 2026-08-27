@@ -1,0 +1,16 @@
+{
+  "name": "neo-open-server-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Public documentation site for Neo Open Server.",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs",
+    "check": "node scripts/check-docs.mjs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}
